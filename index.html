@@ -320,15 +320,11 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .a-sobre{position:relative;background:var(--quieto-sobre);border-radius:6px;margin:-4px;padding:10px}
 .a-sobre>svg{position:absolute;right:12px;bottom:-12px;width:26px;height:26px}
 
-/* As perguntas do Windows, o Terminal e o celular */
+/* As perguntas do Windows e do Ubuntu, e o celular */
 .a-cena{width:100%;display:grid;gap:var(--e2);justify-items:center}
 .a-cena>.legenda{justify-self:stretch;max-width:440px;margin-inline:auto;width:100%;font:700 var(--miudo) var(--letra)}
 .a-cena .alheia .tt{font:700 19px/25px var(--letra)}
 .a-cena .alheia .bts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
-.a-term{width:100%;max-width:440px;border-radius:var(--raio-janela);overflow:hidden;box-shadow:var(--sombra-janela);background:var(--noite);color:var(--na-noite)}
-.a-term .cab{background:#2a3a43;padding:7px 14px;font:400 15px/22px var(--letra)}
-.a-term pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/23px ui-monospace,"Ubuntu Mono",Consolas,monospace}
-.a-term .q{color:var(--na-noite-fraca)}
 .a-programa{display:flex;align-items:center;gap:14px;font-weight:700;font-size:18px}
 .a-programa svg{width:44px;height:44px}
 .a-cel .campo{border:1px solid var(--borda);border-radius:8px;background:#fff;color:var(--fraca);padding:11px 12px;margin-top:10px}
@@ -394,14 +390,14 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 <!-- Com o Windows ligado, no lugar da linha de cima:
 <li><span><b>Windows 10 ou 11</b>Para receber ajuda, 12 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe" download>Baixar</a></li>
 -->
-<li><span><b>Ubuntu</b>Para receber ajuda, 4 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb" download>Baixar</a></li>
+<li><span><b>Ubuntu 22.04 ou 24.04</b>Para receber ajuda, 4 MB. O 26.04 e mais novos ainda não recebem ajuda.</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb" download>Baixar</a></li>
 <li><span><b>Celular Android</b>App de quem ajuda, 6 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk" download>Baixar</a></li>
 </ul>
 <h2 class="t-titulo a-secao">Os passos no Ubuntu</h2>
 <ol class="passos a-acao">
 <li><p><b>Baixe para Ubuntu,</b> na lista acima.</p></li>
-<li><p><b>Entre no Ubuntu pelo Xorg.</b> Salve o que estiver aberto e, no menu de desligar, clique em Encerrar sessão. Clique no seu nome, depois na engrenagem, no canto de baixo, e escolha a opção que tem “Xorg” no nome. Sem isso, quem ajuda não vê a sua tela. Os Ubuntu mais novos podem não ter essa opção, e aí ainda não dá para receber ajuda.</p></li>
-<li><div><p><b>Instale pelo Terminal.</b> Cole esta linha e aperte Enter. Ele pede a senha do computador.</p><div class="terminal a-golpe"><code>cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></div><p class="a-golpe">Quando terminar, procure Corpdesk na lista de programas e abra.</p></div></li>
+<li><p><b>Entre no Ubuntu pelo Xorg.</b> Salve o que estiver aberto e, no menu de desligar, clique em Encerrar sessão. Clique no seu nome, depois na engrenagem, no canto de baixo, e escolha a opção que tem “Xorg” no nome. Sem isso, quem ajuda não vê a sua tela. O Ubuntu 26.04 e mais novos não têm essa opção, e ainda não recebem ajuda.</p></li>
+<li><div><p><b>Instale o Corpdesk.</b> No Firefox, clique em corpdesk.deb, na lista de downloads. Em “Abrir com”, escolha Centro de Aplicativos (no 22.04, Instalação de programa), clique em Abrir e depois em Instalar. O 24.04 avisa “Potencialmente inseguro” e pergunta se você tem certeza: se foi você que pediu ajuda, clique em Instalar de novo. Ponha a senha do computador e clique em Autenticar. Quando aparecer Instalado, procure Corpdesk no menu de aplicativos.</p><p class="a-golpe">Outro navegador, ou o arquivo não está na lista? Na pasta Downloads, clique nele com o botão direito e em Abrir com… Dois cliques abrem outro programa.</p><p class="a-golpe">Prefere o Terminal? Cole esta linha e aperte Enter:</p><div class="terminal a-golpe"><code>cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></div></div></li>
 <li><p><b>Passe o número a quem vai ajudar.</b> São 9 dígitos, na janela do Corpdesk.</p></li>
 <li><p><b>É quem você chamou? Clique em Permitir.</b> Não conhece o nome? Clique em Recusar. Para parar, clique em Encerrar, na faixa do alto da tela.</p></li>
 </ol></div></div></noscript>
@@ -459,7 +455,7 @@ const usa = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const NOMES = { windows: "Windows", ubuntu: "Ubuntu", android: "Android" };
 const ligado = q => !!(ARQUIVOS[q] && ARQUIVOS[q].ligado);
 const tam = q => ARQUIVOS[q].tamanho ? ", " + ARQUIVOS[q].tamanho : "";
-const RECEBEM = ["windows", "ubuntu"].filter(ligado).map(q => NOMES[q]).join(" ou ");   // onde já dá para receber ajuda
+const RECEBEM = ["windows", "ubuntu"].filter(ligado).map(q => q === "ubuntu" ? "Ubuntu (22.04 ou 24.04)" : NOMES[q]).join(" ou ");   // onde já dá para receber ajuda
 
 // Qual aparelho? ?sistema=windows|ubuntu|android|mac|iphone|tv|outro força (serve para mandar o link certo).
 function aparelho() {
@@ -493,8 +489,10 @@ function edge() {
 }
 const windows = () => `<div class="a-cena"><p class="legenda">A pergunta do Windows</p><div class="alheia"><p class="tt">Você permite este programa?</p><p>corpdesk.exe<br>Fornecedor: desconhecido</p><div class="bts"><span class="a-alvo aqui">Sim</span><span class="a-alvo fraco">Não</span></div></div></div>
 <div class="a-cena"><p class="legenda">A tela azul, se aparecer</p><div class="alheia"><p class="tt">O Windows protegeu o computador</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Mais informações</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Executar assim mesmo</span><span class="clique">2</span></span></div></div></div>`;
-const xorg = () => `<div class="a-cena"><p class="legenda">Na tela em que se põe a senha</p><div class="alheia a-entrada"><p class="tt">Seu nome</p><p class="campo">Senha</p><div class="a-lin engrena"><span class="a-menu cresce"><span class="a-alvo fraco">Ubuntu</span><span class="a-alvo aqui">Ubuntu em Xorg</span></span><span class="clique">2</span></div><div class="a-lin canto"><span class="clique">1</span><span class="a-alvo aqui">${usa("engrenagem")}</span></div></div></div>`;
-const terminal = () => `<div class="a-cena"><p class="legenda">1. No Terminal</p><div class="a-term"><div class="cab">Terminal</div><pre><span class="q">$</span> ${escapa(LINHA)}\n<span class="q">senha:</span></pre></div></div><div class="a-cena"><p class="legenda">2. Na lista de programas</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk</p></div></div>`;
+const xorg = () => `<div class="a-cena"><p class="legenda">Na tela em que se põe a senha</p><div class="alheia a-entrada"><p class="tt">Seu nome</p><p class="campo">Senha</p><div class="a-lin engrena"><span class="a-menu cresce"><span class="a-alvo fraco">Ubuntu</span><span class="a-alvo aqui">Ubuntu em Xorg</span></span><span class="clique">4</span></div><div class="a-lin canto"><span class="clique">3</span><span class="a-alvo aqui">${usa("engrenagem")}</span></div></div></div>`;
+const instalar = () => `<div class="a-cena"><p class="legenda">Ao clicar no arquivo</p><div class="alheia"><p>Abrir com</p><div class="bts"><span class="a-alvo aqui">Centro de Aplicativos</span><span class="a-lin"><span class="a-alvo aqui">Abrir</span><span class="clique">2</span></span></div></div></div>
+<div class="a-cena"><p class="legenda">Na loja do Ubuntu</p><div class="alheia"><p class="tt">corpdesk</p><p>Potencialmente inseguro</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Instalar</span><span class="clique">3</span></span></div></div></div>
+<div class="a-cena"><p class="legenda">No menu de aplicativos</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk<span class="clique">5</span></p></div></div>`;
 const celular = tudo => `<div class="celular a-cel"><p class="marca">${usa("icone")}Corpdesk</p><p class="tt">Entrar num computador</p><p class="campo">Número</p><p class="campo">Senha (se tiver)</p>${tudo ? '<span class="botao parado">Pedir para entrar</span>' : ""}</div>`;
 function escapa(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -507,8 +505,8 @@ const EDGE_TEXTO = "<p>Ele pode dizer que o arquivo não é baixado com frequên
 const PASSO_EDGE = { t: "O Edge segurou o arquivo?", x: EDGE_TEXTO, d: edge, esquerda: true, b: segue("Já fiz, continuar") + segue("Não apareceu nada disso", true) };
 const PASSOS = {
   ubuntu: [PASSO_BAIXAR,
-    { t: "Entre no Ubuntu pelo Xorg", x: `<p>Sem este ajuste, quem ajuda não vê a sua tela. <b>Esta página vai fechar</b>, então leia tudo antes:</p><ol class="a-ordem"><li>Espere o arquivo baixar e salve o que estiver aberto.</li><li>No menu de desligar, clique em <b>Encerrar sessão</b>.</li><li>Clique no seu nome. Antes de pôr a senha, clique na <b>engrenagem</b>, no canto de baixo.</li><li>Escolha a opção que tem <b>“Xorg”</b> no nome e entre.</li><li>Abra ${ENDERECO} de novo e clique em <b>Já baixei e fiz o ajuste</b>.</li></ol><p><b>Não achou essa opção?</b> Os Ubuntu mais novos podem não ter, e aí este computador ainda não consegue receber ajuda. Avise quem está ajudando você.</p>`, d: xorg, b: segue("Já entrei pelo Xorg") },
-    { t: "Instale pelo Terminal", x: `<p>Abra o <b>Terminal</b>, cole esta linha e aperte Enter:</p><div class="terminal"><code>${escapa(LINHA)}</code><button class="botao contorno" type="button" data-copia="linha">Copiar a linha</button></div><p>Ele pede a senha do computador. Quando terminar, procure <b>Corpdesk</b> na lista de programas e abra.</p>`, d: terminal, b: segue("O número apareceu") },
+    { t: "Entre no Ubuntu pelo Xorg", x: `<p>No 22.04 e no 24.04, sem este ajuste quem ajuda não vê a sua tela. <b>Esta página vai fechar</b>: leia tudo antes.</p><ol class="a-ordem"><li>Espere o arquivo baixar e salve o que estiver aberto.</li><li>No menu de desligar, clique em <b>Encerrar sessão</b>.</li><li>Clique no seu nome. Antes de pôr a senha, clique na <b>engrenagem</b>, no canto de baixo.</li><li>Escolha a opção que tem <b>“Xorg”</b> no nome e entre.</li><li>Abra ${ENDERECO} de novo e clique em <b>Já baixei e fiz o ajuste</b>.</li></ol><p><b>Não achou essa opção?</b> O Ubuntu 26.04 e mais novos não têm, e ainda não recebem ajuda. Avise quem está ajudando você.</p>`, d: xorg, b: segue("Já entrei pelo Xorg") },
+    { t: "Instale o Corpdesk", x: `<ol class="a-ordem"><li>No Firefox, clique em <b>corpdesk.deb</b>, na lista de downloads.</li><li>Em “Abrir com”, escolha <b>Centro de Aplicativos</b> (no 22.04, <b>Instalação de programa</b>) e clique em <b>Abrir</b>.</li><li>Clique em <b>Instalar</b>. O 24.04 avisa “Potencialmente inseguro” e pergunta se você tem certeza: se foi você que pediu ajuda, clique em <b>Instalar</b> de novo.</li><li>Ponha a senha do computador e clique em <b>Autenticar</b>.</li><li>Quando aparecer <b>Instalado</b>, abra o menu de aplicativos e procure <b>Corpdesk</b>.</li></ol><p><b>Outro navegador, ou o arquivo não está na lista?</b> Na pasta Downloads, clique nele com o <b>botão direito</b> e em <b>Abrir com…</b> Dois cliques abrem outro programa.</p><details><summary class="liga">Prefere o Terminal?</summary><div class="terminal"><code>${escapa(LINHA)}</code><button class="botao contorno" type="button" data-copia="linha">Copiar a linha</button></div><p class="a-golpe">Cole no Terminal, aperte Enter e ponha a senha do computador. Depois, procure Corpdesk no menu de aplicativos.</p></details>`, d: instalar, b: segue("O número apareceu") },
     PASSO_NUMERO, PASSO_PERMITIR],
   windows: [PASSO_BAIXAR,
     noEdge ? PASSO_EDGE : { t: "O arquivo baixou?", x: "<p>O nome dele é <b>corpdesk.exe</b>. Espere terminar de baixar.</p>", b: segue("Baixou, continuar"), abre: ["Estou no Edge, e ele segurou o arquivo", PASSO_EDGE] },
@@ -548,15 +546,15 @@ const semVersao = nome => [titulo("Não existe Corpdesk para " + nome) + frase(`
 const INICIO = {
   windows: () => ligado("windows") ? [titulo(TITULO, 1, total("windows")) + frase(FRASE) + baixar("windows", "Baixar para Windows", "Windows 10 ou 11") + golpe() + outro, janela()] : semArquivo("windows"),
   "windows-antigo": () => [titulo("O Corpdesk é para Windows 10 ou 11") + frase("Este Windows parece mais antigo. Avise quem está ajudando você.") + golpe() + outro, janela()],
-  ubuntu: () => ligado("ubuntu") ? [titulo(TITULO, 1, total("ubuntu")) + frase(FRASE) + baixar("ubuntu", "Baixar para Ubuntu", "Ubuntu") +
-    '<p class="a-ajuste"><b>O Ubuntu pede um ajuste:</b> entrar pelo <b>Xorg</b>. Sem isso, quem ajuda não vê a sua tela. O passo 2 mostra como.</p>' + golpe() + '<div class="a-pe a-junto"><a class="liga" href="#passo-3" data-passo="3">Já baixei e fiz o ajuste</a>' + outro.replace(" a-liga", "") + "</div>", janela()] : semArquivo("ubuntu"),
+  ubuntu: () => ligado("ubuntu") ? [titulo(TITULO, 1, total("ubuntu")) + frase(FRASE) + baixar("ubuntu", "Baixar para Ubuntu", "Ubuntu 22.04 ou 24.04") +
+    '<p class="a-ajuste"><b>O Ubuntu 26.04 e mais novos ainda não recebem ajuda.</b> No 22.04 e no 24.04, é preciso entrar pelo <b>Xorg</b>: o passo 2 mostra como.</p>' + golpe() + '<div class="a-pe a-junto"><a class="liga" href="#passo-3" data-passo="3">Já baixei e fiz o ajuste</a>' + outro.replace(" a-liga", "") + "</div>", janela()] : semArquivo("ubuntu"),
   android: () => ligado("android") ? [titulo("Ajude alguém pelo celular") + frase("Este app é de quem ajuda: controla um computador, e não deixa controlar este celular. Você precisa de um convite.") + baixar("android", "Baixar o app", "App de quem ajuda") + `<p class="a-golpe"><b>Vai receber ajuda?</b> Abra ${ENDERECO} no computador.</p>` + golpe() + outro, celular()] : semArquivo("android"),
   tv: () => [titulo("Na TV box, o Corpdesk vem pelo Corpbox") + frase("Não há nada para baixar aqui.") + golpe() + outro],
   mac: () => semVersao("Mac"),
   iphone: () => semVersao("iPhone e iPad"),
   outro: () => {
     const linha = (s, nome, diz) => `<li><span><b>${nome}</b>${ARQUIVOS[s] && !ligado(s) ? '<span class="selo-breve">em breve</span>' : diz}</span><a href="?sistema=${s}" data-sistema="${s}">É este<span class="so-leitor">: ${nome}</span></a></li>`;
-    return [titulo("Qual é o seu aparelho?") + golpe() + '<ul class="sistemas a-acao">' + linha("windows", "Windows 10 ou 11", "Para receber ajuda") + linha("ubuntu", "Ubuntu", "Para receber ajuda") + linha("android", "Celular Android", "Para quem vai ajudar") + linha("tv", "TV box", "Vem pelo Corpbox") + linha("mac", "Mac", "Não existe") + linha("iphone", "iPhone ou iPad", "Não existe") + "</ul>", janela()];
+    return [titulo("Qual é o seu aparelho?") + golpe() + '<ul class="sistemas a-acao">' + linha("windows", "Windows 10 ou 11", "Para receber ajuda") + linha("ubuntu", "Ubuntu 22.04 ou 24.04", "Para receber ajuda") + linha("android", "Celular Android", "Para quem vai ajudar") + linha("tv", "TV box", "Vem pelo Corpbox") + linha("mac", "Mac", "Não existe") + linha("iphone", "iPhone ou iPad", "Não existe") + "</ul>", janela()];
   },
 };
 
