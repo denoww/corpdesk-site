@@ -1,1 +1,352 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Corpdesk</title><link rel="icon" href="icone.svg"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:18px/1.5 system-ui,sans-serif;background:#f3f7f8;color:#12242c;padding:24px}img{width:96px;margin:auto}</style><img src="icone.svg" alt=""><h1>Corpdesk</h1><p>A página fica pronta em breve.</p></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpdesk: receba ajuda de longe, de quem você permitir</title>
+<meta name="description" content="Baixe o Corpdesk, passe o número de 9 dígitos a quem vai ajudar e clique em Permitir. Você encerra quando quiser.">
+<link rel="canonical" href="https://corpdesk.corpfy.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Corpdesk">
+<meta property="og:url" content="https://corpdesk.corpfy.com/">
+<meta property="og:title" content="Corpdesk: receba ajuda de longe, de quem você permitir">
+<meta property="og:description" content="Baixe, passe o número de 9 dígitos a quem vai ajudar e clique em Permitir. Você encerra quando quiser.">
+<meta property="og:image" content="https://corpdesk.corpfy.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corpdesk: a mão levantada. Receba ajuda de longe, de quem você permitir.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corpdesk: receba ajuda de longe, de quem você permitir">
+<meta name="twitter:description" content="Baixe, passe o número de 9 dígitos a quem vai ajudar e clique em Permitir. Você encerra quando quiser.">
+<meta name="twitter:image" content="https://corpdesk.corpfy.com/og.png">
+<meta name="theme-color" content="#0a4660">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="letra-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letra-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Visual: proposta B aprovada (corpdesk/docs/propostas/instaladores). Marca: corpdesk/marca/LEIA-ME.md.
+   Letra: Atkinson Hyperlegible Next, (c) 2020-2024 The Atkinson Hyperlegible Next Project Authors, SIL Open Font License 1.1,
+   https://openfontlicense.org */
+@font-face{font-family:Corpdesk;font-weight:400;font-display:swap;src:url(letra-400.woff2) format("woff2")}
+@font-face{font-family:Corpdesk;font-weight:700;font-display:swap;src:url(letra-700.woff2) format("woff2")}
+:root{color-scheme:light;--fundo:#f3f7f8;--papel:#fff;--tinta:#10242d;--fraca:#4b616c;--fio:#d3dee2;--borda:#768b96;--acao:#0b5270;--na-acao:#fff;--atencao:#a85f00;--aviso-fundo:#fff6e6;--na-placa:#cfe6ef;--encerrar:#c9362b}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/26px Corpdesk,"Segoe UI",Ubuntu,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* A placa: primeira dobra, com o botão de baixar */
+.placa{position:relative;margin:20px;padding:44px 123px 48px;border-radius:20px;color:#fff;background:linear-gradient(#0f5f80,#0a4660)}
+.placa::before{content:"";position:absolute;inset:9px;border:1px solid #8fb8c9;border-radius:12px;pointer-events:none}
+.placa :focus-visible{outline-color:#fff}
+.dentro{max-width:1120px;margin:0 auto;position:relative}
+.marca{display:flex;align-items:center;gap:10px;font-size:22px;line-height:28px;font-weight:700}
+.marca svg{width:25px;height:28px;flex:none}
+h1{font-size:62px;line-height:66px;letter-spacing:-.025em;margin:56px 0 20px;max-width:680px}
+.sub{font-size:20px;line-height:30px;max-width:560px;color:var(--na-placa);text-wrap:pretty}
+.baixar{margin-top:32px;max-width:640px;color:var(--na-placa);font-size:16px;line-height:24px}
+.baixar .linha{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.baixar .linha+.linha{margin-top:16px}
+.baixar b{color:#fff}
+.baixar .titulo{display:block;color:#fff;font-size:20px;line-height:28px;font-weight:700}
+.baixar .legenda{flex:1 1 220px;min-width:0}
+.baixar .linha .botao{min-width:300px}
+.botao{display:inline-flex;align-items:center;justify-content:center;font:700 18px/24px Corpdesk,"Segoe UI",Ubuntu,sans-serif;min-height:56px;padding:16px 28px;border:0;border-radius:8px;background:#fff;color:#0a4660;text-decoration:none;text-align:center;cursor:pointer}
+.botao:hover{background:#e3ecef}
+.botao:active{background:#d3dee2}
+.botao.segundo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #cfe6ef;font-size:16px;min-height:48px;padding:12px 20px}
+.botao.segundo:hover{background:rgba(255,255,255,.1)}
+.botao.breve{background:transparent;color:var(--na-placa);box-shadow:inset 0 0 0 1px #6f97a8;cursor:default}
+.endereco{display:inline-block;background:#fff;color:#10242d;border-radius:8px;padding:10px 14px;font-weight:700;font-size:19px;line-height:26px;overflow-wrap:anywhere}
+.outros{margin-top:22px;font-size:16px;line-height:24px;color:var(--na-placa)}
+.outros summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0;list-style:none}
+.outros summary::-webkit-details-marker{display:none}
+.outros[open] summary{color:#fff}
+.lista{list-style:none;margin-top:12px;background:rgba(4,30,42,.35);border-radius:10px;padding:6px 16px;max-width:640px}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0}
+.lista li+li{border-top:1px solid rgba(207,230,239,.25)}
+.lista b{display:block;color:#fff}
+.lista a,.lista .sem{font-weight:700;color:#fff;white-space:nowrap}
+.lista .sem{color:var(--na-placa);font-weight:400;font-size:14px;border:1px solid #6f97a8;border-radius:6px;padding:0 8px;line-height:24px}
+.emblema{position:absolute;right:0;top:96px;width:225px;color:var(--na-placa);font-size:16px;line-height:24px}
+.emblema svg{width:225px;height:250px;display:block;margin-bottom:24px}
+
+/* Corpo */
+.corpo{max-width:1120px;margin:0 auto;padding:16px 143px 72px;box-sizing:content-box}
+.corpo>section+section{margin-top:56px}
+.corpo h2{font-size:30px;line-height:36px;letter-spacing:-.01em;margin-bottom:22px}
+.golpe{background:var(--aviso-fundo);border-left:6px solid var(--atencao);border-radius:0 12px 12px 0;padding:22px 26px 24px;max-width:860px}
+.golpe h2{font-size:26px;line-height:32px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.golpe h2 svg{width:28px;height:28px;flex:none;margin-top:2px}
+.golpe p{font-size:19px;line-height:29px}
+.golpe p+p{margin-top:8px}
+.passos{list-style:none;counter-reset:p;display:grid;gap:28px}
+.passos>li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,440px);column-gap:24px;align-items:start;padding-top:28px;border-top:1px solid var(--fio)}
+.passos>li:first-child{border-top:0;padding-top:0}
+.passos>li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--acao);color:var(--na-acao);font-weight:700;font-size:22px}
+.passos h3{font-size:22px;line-height:30px;margin:6px 0 6px}
+.passos .so{font-size:15px;line-height:22px;color:var(--fraca);margin-top:8px}
+.passos figure{margin:0}
+.ajudar p+p{margin-top:10px}
+.ajudar{max-width:760px}
+.rodape{border-top:1px solid var(--fio);padding:28px 143px 40px;max-width:1120px;margin:0 auto;box-sizing:content-box;color:var(--fraca);font-size:15px;line-height:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.rodape .botao{background:var(--acao);color:var(--na-acao);font-size:16px;min-height:44px;padding:10px 20px}
+.rodape .botao:hover{filter:brightness(1.1)}
+.aviso-copia{color:var(--tinta)}
+
+/* Desenhos esquemáticos: não são fotos das telas */
+.des{background:#dbe5e9;border-radius:8px;padding:22px;display:grid;place-items:center;color:#10242d;font-size:15px;line-height:21px}
+.des .rot{font-size:13px;line-height:18px;color:#4b616c}
+.d-baixados{background:#fff;border-radius:8px;padding:12px 16px;display:flex;gap:14px;align-items:center;width:100%;max-width:340px;box-shadow:0 0 0 1px #c4d2d8}
+.d-baixados .arq{width:34px;height:42px;border-radius:4px;background:#e9eef0;border:1px solid #9fb0b8;position:relative;flex:none}
+.d-baixados .arq svg{position:absolute;left:6px;top:10px;width:20px;height:20px}
+.d-baixados b{display:block}
+.d-azul{background:#0067b8;color:#fff;border-radius:6px;padding:18px 18px 16px;width:100%;max-width:380px}
+.d-azul .t{font-size:19px;line-height:25px;font-weight:700}
+.d-azul .x{opacity:.85;font-size:14px;margin-top:6px}
+.d-azul .mais{display:inline-block;margin-top:8px;text-decoration:underline;font-weight:700}
+.d-azul .bts{display:flex;justify-content:flex-end;gap:8px;margin-top:22px;flex-wrap:wrap}
+.d-azul .bts{align-items:center}
+.d-azul .bts span:not(.marc){border:1px solid #fff;padding:6px 12px;font-size:14px;line-height:18px}
+.d-azul .bts .vai{background:#fff;color:#0067b8;font-weight:700}
+.marc{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:11px;background:#ffc24a;color:#10242d;font-size:13px;font-weight:700;vertical-align:middle;margin-left:6px;text-decoration:none}
+.d-janela{background:#f3f7f8;border-radius:8px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 0 0 1px #c4d2d8}
+.d-barra{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#e9eef0;font-size:12px}
+.d-barra svg{width:16px;height:16px}
+.d-placa{margin:14px;position:relative;border-radius:12px;padding:18px 20px 20px;color:#fff;background:linear-gradient(#0f5f80,#0a4660)}
+.d-placa::before{content:"";position:absolute;inset:5px;border:1px solid #8fb8c9;border-radius:7px}
+.d-placa .r{color:#cfe6ef;font-size:14px}
+.d-placa .n{font-size:38px;line-height:46px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.d-pedido{background:#fff;border-radius:8px;width:100%;max-width:360px;padding:26px 22px 18px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #c4d2d8}
+.d-pedido::before{content:"";position:absolute;left:0;top:0;height:6px;width:70%;background:#a85f00}
+.d-pedido .q{font-size:24px;line-height:30px;font-weight:700}
+.d-pedido .bts{display:flex;gap:10px;margin-top:16px}
+.d-pedido .bts span{flex:1 1 auto;text-align:center;border-radius:8px;padding:10px 8px;font-weight:700}
+.d-pedido .nao{box-shadow:inset 0 0 0 1px #768b96}
+.d-pedido .sim{background:#0b5270;color:#fff}
+.d-tela{width:100%;max-width:400px;background:#b9c7cd;border-radius:6px;padding:0 0 64px;display:grid;justify-items:center}
+.d-faixa{width:92%;background:#0f1c23;color:#e9f1f4;border-radius:0 0 8px 8px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;font-size:14px;line-height:20px}
+.d-faixa i{width:9px;height:9px;background:#ffc24a;transform:rotate(45deg);flex:none}
+.d-faixa span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-faixa b.enc{background:#c9362b;color:#fff;border-radius:6px;padding:4px 12px}
+
+@media (max-width:1366px){.dentro{max-width:none}}
+@media (max-width:1180px){.emblema{display:none}.placa{padding:40px 60px 44px}.corpo{padding:16px 80px 64px}.rodape{padding:24px 80px 36px}}
+@media (max-width:900px){.passos>li{grid-template-columns:44px minmax(0,1fr);row-gap:16px}.passos figure{grid-column:2}}
+@media (max-width:600px){
+body{font-size:17px;line-height:26px}
+.placa{margin:10px;padding:24px 22px 26px;border-radius:16px}
+.placa::before{inset:7px;border-radius:10px}
+h1{font-size:34px;line-height:38px;margin:26px 0 12px}
+.sub{font-size:17px;line-height:25px}
+.baixar{margin-top:20px}
+.baixar .linha{gap:10px}
+.botao,.baixar .linha .botao{width:100%;min-width:0}
+.baixar .legenda{flex-basis:100%}
+.outros{margin-top:16px}
+.lista{padding:2px 12px}
+.lista li{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.lista a,.lista .sem{font-size:14px;line-height:22px}
+.corpo{padding:12px 20px 48px}
+.corpo>section+section{margin-top:44px}
+.corpo h2{font-size:25px;line-height:31px;margin-bottom:18px}
+.golpe{padding:18px 18px 20px}
+.golpe h2{font-size:22px;line-height:28px}
+.golpe p{font-size:18px;line-height:27px}
+.passos>li{grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+.passos>li::before{width:36px;height:36px;font-size:19px}
+.passos h3{font-size:20px;line-height:27px;margin-top:3px}
+.passos figure{grid-column:1 / -1}
+.des{padding:14px}
+.d-placa .n{font-size:32px;line-height:40px}
+.d-azul .bts{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:8px}
+.d-azul .bts span:not(.marc){text-align:center}
+.d-azul .bts .marc{margin:0!important}
+.d-azul .bts span:last-child{grid-column:1}
+.rodape{padding:24px 20px 36px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sinal" viewBox="8 8 48 48"><path d="M20.16 23.86A7.4 7.4 0 0 1 34.96 23.86A7.4 7.4 0 0 1 20.16 23.86ZM13.5 52.72V49.02A14.06 14.06 0 0 1 27.56 34.96H35.7A5.18 5.18 0 0 0 40.88 29.78V25.34H50.5V33.48C50.5 42.36 45.32 44.58 45.32 52.72Z" fill="#fff"/><path d="M40.88 22.38V16.09A4.81 4.81 0 0 1 50.5 16.09V22.38Z" fill="#45E07F"/></symbol><symbol id="icone" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A6C9C"/><use href="#sinal" x="8" y="8" width="48" height="48"/></symbol></svg>
+
+<header class="placa"><div class="dentro">
+<div class="marca"><svg aria-hidden="true"><use href="#sinal"/></svg>Corpdesk</div>
+<h1>Receba ajuda de longe, de quem você permitir</h1>
+<p class="sub" id="sub">Você passa um número a quem vai ajudar e clica em Permitir. Você encerra quando quiser.</p>
+<div class="baixar" id="baixar" aria-live="polite">
+<!-- O script abaixo escolhe o botão pelo aparelho. Sem JavaScript, fica só este aviso. -->
+<div class="linha"><span class="legenda">Para ver o botão de baixar, abra esta página num navegador comum, como Chrome, Edge ou Firefox.</span></div>
+</div>
+<details class="outros" id="outros"><summary>Outros sistemas</summary><ul class="lista" id="lista"></ul></details>
+<div class="emblema"><svg aria-hidden="true"><use href="#sinal"/></svg>A pessoa levanta a mão: quem deixa entrar é você.</div>
+</div></header>
+
+<main class="corpo">
+<section class="golpe" aria-labelledby="t-golpe">
+<h2 id="t-golpe"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 27 25H1Z" fill="#ffc24a" stroke="#a85f00" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.6 10h2.8l-.5 8h-1.8Zm1.4 9.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z" fill="#10242d"/></svg>Cuidado com golpe</h2>
+<p>Alguém ligou sem você pedir e mandou instalar um programa? <b>Não instale.</b> Desligue e ligue você para quem você conhece.</p>
+<p><b>Nunca passe senha de banco</b>, por telefone ou por mensagem.</p>
+</section>
+
+<section aria-labelledby="t-uso" id="uso">
+<h2 id="t-uso">Como se usa</h2>
+<ol class="passos">
+<li><div><h3>Abra o arquivo baixado</h3><p>Ele fica na pasta <b>Downloads</b>.<span id="so-windows"> No Windows, o nome é <b>corpdesk.exe</b>.</span></p><p class="so" id="so-ubuntu" hidden>No Ubuntu, o arquivo é <b>corpdesk.deb</b>.</p></div>
+<figure class="des" aria-hidden="true"><div class="d-baixados"><span class="arq"><svg><use href="#icone"/></svg></span><span><b id="d-arquivo">corpdesk.exe</b><span class="rot">Downloads</span></span></div></figure></li>
+
+<li id="passo-azul"><div><h3>Se o Windows mostrar uma tela azul</h3><p>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Depois, clique em <b>Sim</b>.</p><p class="so">Só faça isso se foi você que pediu ajuda.</p></div>
+<figure class="des" aria-hidden="true"><div class="d-azul"><div class="t">O Windows protegeu o computador</div><div class="x">Desenho simplificado da tela azul.</div><span class="mais">Mais informações</span><span class="marc">1</span><div class="bts"><span class="vai">Executar assim mesmo</span><span class="marc" style="margin:0 4px 0 -2px">2</span><span>Não executar</span></div></div></figure></li>
+
+<li><div><h3>Passe só o número</h3><p>Abre uma janela com um número de 9 dígitos. Passe <b>só esse número</b> a quem vai te ajudar.</p></div>
+<figure class="des" aria-hidden="true"><div class="d-janela"><div class="d-barra"><svg><use href="#icone"/></svg>Corpdesk</div><div class="d-placa"><div class="r">Número</div><div class="n">123 456 789</div></div></div></figure></li>
+
+<li><div><h3>Clique em Permitir</h3><p>Aparece um pedido com o nome da pessoa. Se é quem você chamou, clique em <b>Permitir</b>.</p><p class="so">Não conhece o nome? Não clique em Permitir.</p></div>
+<figure class="des" aria-hidden="true"><div class="d-pedido"><div class="q">Maria</div><div class="bts"><span class="sim">Permitir</span></div></div></figure></li>
+
+<li><div><h3>Para parar, clique em Encerrar</h3><p>Enquanto a pessoa está no computador, uma faixa fica no alto da tela. Clique em <b>Encerrar</b> quando quiser.</p></div>
+<figure class="des" aria-hidden="true"><div class="d-tela"><div class="d-faixa"><i></i><span><b>Maria</b></span><b class="enc">Encerrar</b></div></div></figure></li>
+</ol>
+</section>
+
+<section class="ajudar" aria-labelledby="t-ajudar">
+<h2 id="t-ajudar">Vai ajudar alguém?</h2>
+<p>Peça à pessoa que abra este endereço no computador dela: <b>corpdesk.corpfy.com</b></p>
+<p>No celular Android, você pode usar o app de quem ajuda. Ele serve para controlar um computador, não para deixar controlar o celular.</p>
+<p>Para ajudar, o seu aparelho precisa de um <b>convite</b> de quem cuida do Corpdesk.</p>
+</section>
+</main>
+
+<footer class="rodape">
+<span>Corpdesk é um programa da corpfy. <a href="privacidade/">Privacidade</a></span>
+<span><button class="botao" type="button" id="enviar">Enviar este endereço</button> <span class="aviso-copia" id="copiado" role="status"></span></span>
+</footer>
+
+<script>
+// Arquivos para baixar: uma linha por arquivo. ligado: false = o botão aparece como "em breve", sem link.
+const ARQUIVOS = {
+  windows: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
+  ubuntu:  { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "" },
+  android: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
+};
+const ENDERECO = "corpdesk.corpfy.com";
+
+(function () {
+  "use strict";
+  const ua = navigator.userAgent || "";
+  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+
+  // Qual aparelho? ?sistema=windows|ubuntu|android|mac|iphone|tv força (serve para mandar o link certo).
+  function aparelho() {
+    const forca = new URLSearchParams(location.search).get("sistema");
+    if (forca && /^(windows|ubuntu|android|mac|iphone|tv|outro)$/.test(forca)) return forca;
+    if (/Android ?TV|Google ?TV|SmartTV|SMART-TV|\bTV\b|\bAFT[A-Z0-9]|BRAVIA|HbbTV|CrKey|Roku|Tizen|Web0S|webOS|NetCast|MiBOX|\bBOX\b/i.test(ua)) return "tv";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
+    if (/Android/i.test(ua) && !/Mobile/.test(ua) && navigator.maxTouchPoints === 0) return "tv";
+    if (/Android/i.test(ua) || /^Android$/i.test(plat)) return "android";
+    if (/CrOS/.test(ua) || /Chrome OS/i.test(plat)) return "outro";
+    if (/Windows NT 1\d/.test(ua) || (/^Windows$/i.test(plat) && !/Windows NT [5-6]\./.test(ua))) return "windows";
+    if (/Windows/.test(ua)) return "windows-antigo";
+    if (/Macintosh|Mac OS X/.test(ua) || /^mac/i.test(plat)) return "mac";
+    if (/Linux|X11|Ubuntu/.test(ua) || /^Linux/i.test(plat)) return "ubuntu";
+    return "outro";
+  }
+
+  const NOMES = { windows: "Windows", ubuntu: "Ubuntu", android: "Android" };
+  const BOTAO = { windows: "Baixar para Windows", ubuntu: "Baixar para Ubuntu", android: "Baixar o app de quem ajuda" };
+  const LEGENDA = {
+    windows: "Windows 10 ou 11{tam}.",
+    ubuntu: "Ubuntu{tam}. Arquivo .deb.",
+    android: "App para Android{tam}. É para quem vai <b>ajudar</b>: com ele você controla um computador. Não deixa controlar este celular.",
+  };
+
+  const BREVE = {
+    windows: "Para Windows 10 ou 11. Ainda não está disponível para baixar.",
+    ubuntu: "Para Ubuntu. Ainda não está disponível para baixar.",
+    android: "App de quem vai <b>ajudar</b>. Não deixa controlar este celular. Ainda não está disponível para baixar.",
+  };
+
+  function tam(q) { return ARQUIVOS[q].tamanho ? ", cerca de " + ARQUIVOS[q].tamanho : ""; }
+  function botao(q, curto) {
+    const a = ARQUIVOS[q];
+    const rotulo = curto ? NOMES[q] : BOTAO[q];
+    if (!a || !a.ligado) return '<span class="botao breve" aria-disabled="true">' + NOMES[q] + ": em breve</span>";
+    return '<a class="botao" href="' + a.arquivo + '" download>' + rotulo + "</a>";
+  }
+  function linha(q, extra) {
+    const a = ARQUIVOS[q];
+    const leg = a && a.ligado ? LEGENDA[q].replace("{tam}", tam(q)) : BREVE[q];
+    return '<div class="linha">' + botao(q) + '<span class="legenda">' + leg + (extra || "") + "</span></div>";
+  }
+  function computador() {
+    return '<div class="linha"><span class="legenda">Abra este endereço num computador com <b>Windows</b> ou <b>Ubuntu</b>:</span></div>' +
+      '<div class="linha"><span class="endereco">' + ENDERECO + '</span><button class="botao segundo" type="button" data-enviar>Copiar o endereço</button></div>';
+  }
+
+  const TELAS = {
+    windows: () => linha("windows"),
+    "windows-antigo": () => '<div class="linha"><span class="legenda"><span class="titulo">Este Windows parece antigo.</span>O Corpdesk funciona no Windows 10 ou 11.</span></div>' + linha("windows"),
+    ubuntu: () => linha("ubuntu"),
+    android: () => linha("android") + '<div class="linha"><span class="legenda">Quer <b>receber</b> ajuda? Abra <b>' + ENDERECO + "</b> num computador com Windows ou Ubuntu.</span></div>",
+    mac: () => '<div class="linha"><span class="legenda"><span class="titulo">Ainda não existe Corpdesk para Mac.</span></span></div>' + computador(),
+    iphone: () => '<div class="linha"><span class="legenda"><span class="titulo">Ainda não existe Corpdesk para iPhone e iPad.</span></span></div>' + computador(),
+    tv: () => '<div class="linha"><span class="legenda"><span class="titulo">Esta TV box não baixa por aqui.</span></span></div>',
+    outro: () => '<div class="linha"><span class="legenda"><span class="titulo">Escolha o sistema do aparelho:</span></span></div>' +
+      linha("windows") + linha("ubuntu") + linha("android"),
+  };
+
+  const qual = aparelho();
+  document.documentElement.dataset.aparelho = qual;
+  document.getElementById("baixar").innerHTML = TELAS[qual]();
+  if (qual === "ubuntu") {
+    document.getElementById("so-ubuntu").hidden = false;
+    document.getElementById("so-windows").hidden = true;
+    document.getElementById("passo-azul").hidden = true;
+    document.getElementById("d-arquivo").textContent = "corpdesk.deb";
+  }
+  if (qual === "android") document.getElementById("sub").textContent = "Quem recebe ajuda instala no computador e passa um número. Quem ajuda pode usar o app no celular Android.";
+  if (qual === "tv") {
+    document.getElementById("uso").hidden = true;
+    document.getElementById("sub").textContent = "A TV box recebe o Corpdesk pelo Corpbox.";
+  }
+
+  // Lista completa, sempre disponível em "Outros sistemas"
+  const lista = [
+    ["Windows 10 ou 11", "Para receber ajuda" + tam("windows") + ".", "windows"],
+    ["Ubuntu", "Para receber ajuda. Arquivo .deb.", "ubuntu"],
+    ["Android", "App de quem ajuda" + tam("android") + ". Não deixa controlar o celular.", "android"],
+    ["Mac", "Ainda não existe.", null],
+    ["iPhone e iPad", "Ainda não existe.", null],
+    ["TV box", "Recebe o Corpdesk pelo Corpbox.", null],
+  ];
+  document.getElementById("lista").innerHTML = lista.map(function (i) {
+    let acao = '<span class="sem">sem download</span>';
+    if (i[2]) acao = ARQUIVOS[i[2]].ligado ? '<a href="' + ARQUIVOS[i[2]].arquivo + '" download>Baixar</a>' : '<span class="sem">em breve</span>';
+    return "<li><span><b>" + i[0] + "</b>" + i[1] + "</span>" + acao + "</li>";
+  }).join("");
+
+  // Enviar / copiar o endereço
+  const aviso = document.getElementById("copiado");
+  function enviar(ev) {
+    const url = "https://" + ENDERECO + "/";
+    const alvo = ev.currentTarget;
+    if (navigator.share && alvo.id === "enviar") {
+      navigator.share({ title: "Corpdesk", text: "Para eu te ajudar de longe, baixe o Corpdesk:", url: url }).catch(function () {});
+      return;
+    }
+    const feito = function () { alvo.textContent = "Endereço copiado"; if (alvo.id === "enviar") aviso.textContent = ""; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(feito, function () { aviso.textContent = url; });
+    else aviso.textContent = url;
+  }
+  document.querySelectorAll("#enviar,[data-enviar]").forEach(function (b) { b.addEventListener("click", enviar); });
+})();
+</script>
+</body>
+</html>
