@@ -27,325 +27,643 @@
 <link rel="preload" href="letra-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="letra-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Visual: proposta B aprovada (corpdesk/docs/propostas/instaladores). Marca: corpdesk/marca/LEIA-ME.md.
-   Letra: Atkinson Hyperlegible Next, (c) 2020-2024 The Atkinson Hyperlegible Next Project Authors, SIL Open Font License 1.1,
-   https://openfontlicense.org */
+/* Atkinson Hyperlegible Next, (c) 2020-2024 The Atkinson Hyperlegible Next Project Authors, SIL Open Font License 1.1,
+   https://openfontlicense.org. Recortada: a seta e o "certo" não existem nela; desenhe em SVG. */
 @font-face{font-family:Corpdesk;font-weight:400;font-display:swap;src:url(letra-400.woff2) format("woff2")}
 @font-face{font-family:Corpdesk;font-weight:700;font-display:swap;src:url(letra-700.woff2) format("woff2")}
-:root{color-scheme:light;--fundo:#f3f7f8;--papel:#fff;--tinta:#10242d;--fraca:#4b616c;--fio:#d3dee2;--borda:#768b96;--acao:#0b5270;--na-acao:#fff;--atencao:#a85f00;--aviso-fundo:#fff6e6;--na-placa:#cfe6ef;--encerrar:#c9362b}
+
+:root{
+  color-scheme:light;
+  /* chão */
+  --papel:#ffffff;            /* fundo da página */
+  --fundo:#f3f7f8;            /* dentro da janela do programa */
+  --mesa:#cfe4ec;             /* o palco: onde o programa aparece. Só atrás de desenho */
+  /* letra */
+  --tinta:#10242d; --fraca:#465c67;
+  /* linhas */
+  --fio:#d3dee2;              /* só separa; nunca é o único contorno de um controle */
+  --borda:#667b86;            /* contorno de controle */
+  /* ação */
+  --acao:#0b5270; --acao-sobre:#0f638a; --acao-apertada:#083f57; --na-acao:#ffffff;
+  --quieto-sobre:#e3ecef; --quieto-apertado:#d3dee2;
+  /* esmalte: botão de baixar e placa do número, mais nada */
+  --esmalte-alto:#0f5f80; --esmalte-baixo:#0a4660; --esmalte-fio:#8fb8c9; --na-placa:#ffffff; --na-placa-fraca:#cfe6ef;
+  /* sinais */
+  --golpe-fundo:#ffedc7; --atencao:#a85f00; --luz:#ffc24a; --pronto:#1b7a50;
+  --encerrar:#c9362b; --encerrar-sobre:#b42f25; --encerrar-apertado:#ae2c23;   /* vermelho: só no Encerrar */
+  /* a faixa é sempre escura, como no programa */
+  --noite:#0f1c23; --na-noite:#e9f1f4; --na-noite-fraca:#a6b8c1;
+
+  --letra:Corpdesk,"Segoe UI",Ubuntu,Roboto,sans-serif;
+  /* escala: celular. A do computador está no @media de 900 */
+  --cartaz:31px/35px; --titulo:26px/32px; --nome:21px/28px; --frase:18px/26px; --corpo:17px/26px; --miudo:15px/22px;
+  /* espaços */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:72px;
+  --margem:20px;              /* lado da página */
+  --entre:56px;               /* entre seções */
+  /* cantos: cada peça tem o seu */
+  --raio-palco:20px; --raio-placa:12px; --raio-baixar:12px; --raio-botao:8px; --raio-janela:8px;
+  --sombra-janela:0 0 0 1px rgba(8,50,68,.16),0 2px 4px rgba(8,50,68,.10),0 20px 40px -12px rgba(8,50,68,.34);  /* só no que flutua na mesa */
+  --tempo:160ms;
+}
+@media (min-width:900px){:root{
+  --cartaz:56px/60px; --titulo:36px/42px; --nome:24px/32px; --frase:20px/30px; --corpo:18px/28px; --miudo:16px/24px;
+  --margem:48px; --entre:104px;
+}}
+
+/* Base */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/26px Corpdesk,"Segoe UI",Ubuntu,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,p,ol,ul{margin:0;padding:0}
-h1,h2,h3{font-weight:700;text-wrap:balance}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 var(--corpo) var(--letra);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+button{font:inherit;color:inherit}
+svg{display:block}
 [hidden]{display:none!important}
+.miolo{width:100%;max-width:1256px;margin-inline:auto;padding-inline:var(--margem)}     /* 1160 de miolo */
+.pular{position:absolute;left:var(--margem);top:-80px;z-index:9}.pular:focus{top:8px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* A placa: primeira dobra, com o botão de baixar */
-.placa{position:relative;margin:20px;padding:44px 123px 48px;border-radius:20px;color:#fff;background:linear-gradient(#0f5f80,#0a4660)}
-.placa::before{content:"";position:absolute;inset:9px;border:1px solid #8fb8c9;border-radius:12px;pointer-events:none}
-.placa :focus-visible{outline-color:#fff}
-.dentro{max-width:1120px;margin:0 auto;position:relative}
-.marca{display:flex;align-items:center;gap:10px;font-size:22px;line-height:28px;font-weight:700}
-.marca svg{width:25px;height:28px;flex:none}
-h1{font-size:62px;line-height:66px;letter-spacing:-.025em;margin:56px 0 20px;max-width:680px}
-.sub{font-size:20px;line-height:30px;max-width:560px;color:var(--na-placa);text-wrap:pretty}
-.baixar{margin-top:32px;max-width:640px;color:var(--na-placa);font-size:16px;line-height:24px}
-.baixar .linha{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.baixar .linha+.linha{margin-top:16px}
-.baixar b{color:#fff}
-.baixar .titulo{display:block;color:#fff;font-size:20px;line-height:28px;font-weight:700}
-.baixar .legenda{flex:1 1 220px;min-width:0}
-.baixar .linha .botao{min-width:300px}
-.botao{display:inline-flex;align-items:center;justify-content:center;font:700 18px/24px Corpdesk,"Segoe UI",Ubuntu,sans-serif;min-height:56px;padding:16px 28px;border:0;border-radius:8px;background:#fff;color:#0a4660;text-decoration:none;text-align:center;cursor:pointer}
-.botao:hover{background:#e3ecef}
-.botao:active{background:#d3dee2}
-.botao.segundo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #cfe6ef;font-size:16px;min-height:48px;padding:12px 20px}
-.botao.segundo:hover{background:rgba(255,255,255,.1)}
-.botao.breve{background:transparent;color:var(--na-placa);box-shadow:inset 0 0 0 1px #6f97a8;cursor:default}
-.endereco{display:inline-block;background:#fff;color:#10242d;border-radius:8px;padding:10px 14px;font-weight:700;font-size:19px;line-height:26px;overflow-wrap:anywhere}
-.outros{margin-top:22px;font-size:16px;line-height:24px;color:var(--na-placa)}
-.outros summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0;list-style:none}
-.outros summary::-webkit-details-marker{display:none}
-.outros[open] summary{color:#fff}
-.lista{list-style:none;margin-top:12px;background:rgba(4,30,42,.35);border-radius:10px;padding:6px 16px;max-width:640px}
-.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0}
-.lista li+li{border-top:1px solid rgba(207,230,239,.25)}
-.lista b{display:block;color:#fff}
-.lista a,.lista .sem{font-weight:700;color:#fff;white-space:nowrap}
-.lista .sem{color:var(--na-placa);font-weight:400;font-size:14px;border:1px solid #6f97a8;border-radius:6px;padding:0 8px;line-height:24px}
-.emblema{position:absolute;right:0;top:96px;width:225px;color:var(--na-placa);font-size:16px;line-height:24px}
-.emblema svg{width:225px;height:250px;display:block;margin-bottom:24px}
+/* Letra */
+.t-cartaz,.t-titulo,.t-nome{font-weight:700;text-wrap:balance}
+.t-cartaz{font:700 var(--cartaz) var(--letra);letter-spacing:-.022em}
+.t-titulo{font:700 var(--titulo) var(--letra);letter-spacing:-.012em}
+.t-nome{font:700 var(--nome) var(--letra)}
+.t-frase{font:400 var(--frase) var(--letra);text-wrap:pretty}
+.t-miudo{font:400 var(--miudo) var(--letra)}
+.fraca{color:var(--fraca)}
+.t-frase,.texto{max-width:58ch}
+a{color:var(--acao);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--acao-sobre);text-decoration-thickness:2px}
 
-/* Corpo */
-.corpo{max-width:1120px;margin:0 auto;padding:16px 143px 72px;box-sizing:content-box}
-.corpo>section+section{margin-top:56px}
-.corpo h2{font-size:30px;line-height:36px;letter-spacing:-.01em;margin-bottom:22px}
-.golpe{background:var(--aviso-fundo);border-left:6px solid var(--atencao);border-radius:0 12px 12px 0;padding:22px 26px 24px;max-width:860px}
-.golpe h2{font-size:26px;line-height:32px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
-.golpe h2 svg{width:28px;height:28px;flex:none;margin-top:2px}
-.golpe p{font-size:19px;line-height:29px}
-.golpe p+p{margin-top:8px}
-.passos{list-style:none;counter-reset:p;display:grid;gap:28px}
-.passos>li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,440px);column-gap:24px;align-items:start;padding-top:28px;border-top:1px solid var(--fio)}
-.passos>li:first-child{border-top:0;padding-top:0}
-.passos>li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--acao);color:var(--na-acao);font-weight:700;font-size:22px}
-.passos h3{font-size:22px;line-height:30px;margin:6px 0 6px}
-.passos .so{font-size:15px;line-height:22px;color:var(--fraca);margin-top:8px}
-.passos figure{margin:0}
-.ajudar p+p{margin-top:10px}
-.ajudar{max-width:760px}
-.rodape{border-top:1px solid var(--fio);padding:28px 143px 40px;max-width:1120px;margin:0 auto;box-sizing:content-box;color:var(--fraca);font-size:15px;line-height:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.rodape .botao{background:var(--acao);color:var(--na-acao);font-size:16px;min-height:44px;padding:10px 20px}
-.rodape .botao:hover{filter:brightness(1.1)}
-.aviso-copia{color:var(--tinta)}
+/* Foco: anel de tinta com respiro claro; dentro do escuro, anel claro */
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.faixa :focus-visible,.placa :focus-visible{outline-color:#fff;outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}                                             /* título que recebe o foco por script */
 
-/* Desenhos esquemáticos: não são fotos das telas */
-.des{background:#dbe5e9;border-radius:8px;padding:22px;display:grid;place-items:center;color:#10242d;font-size:15px;line-height:21px}
-.des .rot{font-size:13px;line-height:18px;color:#4b616c}
-.d-baixados{background:#fff;border-radius:8px;padding:12px 16px;display:flex;gap:14px;align-items:center;width:100%;max-width:340px;box-shadow:0 0 0 1px #c4d2d8}
-.d-baixados .arq{width:34px;height:42px;border-radius:4px;background:#e9eef0;border:1px solid #9fb0b8;position:relative;flex:none}
-.d-baixados .arq svg{position:absolute;left:6px;top:10px;width:20px;height:20px}
-.d-baixados b{display:block}
-.d-azul{background:#0067b8;color:#fff;border-radius:6px;padding:18px 18px 16px;width:100%;max-width:380px}
-.d-azul .t{font-size:19px;line-height:25px;font-weight:700}
-.d-azul .x{opacity:.85;font-size:14px;margin-top:6px}
-.d-azul .mais{display:inline-block;margin-top:8px;text-decoration:underline;font-weight:700}
-.d-azul .bts{display:flex;justify-content:flex-end;gap:8px;margin-top:22px;flex-wrap:wrap}
-.d-azul .bts{align-items:center}
-.d-azul .bts span:not(.marc){border:1px solid #fff;padding:6px 12px;font-size:14px;line-height:18px}
-.d-azul .bts .vai{background:#fff;color:#0067b8;font-weight:700}
-.marc{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:11px;background:#ffc24a;color:#10242d;font-size:13px;font-weight:700;vertical-align:middle;margin-left:6px;text-decoration:none}
-.d-janela{background:#f3f7f8;border-radius:8px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 0 0 1px #c4d2d8}
-.d-barra{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#e9eef0;font-size:12px}
-.d-barra svg{width:16px;height:16px}
-.d-placa{margin:14px;position:relative;border-radius:12px;padding:18px 20px 20px;color:#fff;background:linear-gradient(#0f5f80,#0a4660)}
-.d-placa::before{content:"";position:absolute;inset:5px;border:1px solid #8fb8c9;border-radius:7px}
-.d-placa .r{color:#cfe6ef;font-size:14px}
-.d-placa .n{font-size:38px;line-height:46px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
-.d-pedido{background:#fff;border-radius:8px;width:100%;max-width:360px;padding:26px 22px 18px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #c4d2d8}
-.d-pedido::before{content:"";position:absolute;left:0;top:0;height:6px;width:70%;background:#a85f00}
-.d-pedido .q{font-size:24px;line-height:30px;font-weight:700}
-.d-pedido .bts{display:flex;gap:10px;margin-top:16px}
-.d-pedido .bts span{flex:1 1 auto;text-align:center;border-radius:8px;padding:10px 8px;font-weight:700}
-.d-pedido .nao{box-shadow:inset 0 0 0 1px #768b96}
-.d-pedido .sim{background:#0b5270;color:#fff}
-.d-tela{width:100%;max-width:400px;background:#b9c7cd;border-radius:6px;padding:0 0 64px;display:grid;justify-items:center}
-.d-faixa{width:92%;background:#0f1c23;color:#e9f1f4;border-radius:0 0 8px 8px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;font-size:14px;line-height:20px}
-.d-faixa i{width:9px;height:9px;background:#ffc24a;transform:rotate(45deg);flex:none}
-.d-faixa span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.d-faixa b.enc{background:#c9362b;color:#fff;border-radius:6px;padding:4px 12px}
+/* Alto e rodapé. No alto vai marca/nome-claro.svg em linha, 32 de altura, sem menu */
+.alto{display:flex;align-items:center;min-height:64px}
+.alto svg{height:28px;width:auto}
+.rodape{border-top:1px solid var(--fio);margin-top:var(--entre);padding-block:var(--e5);color:var(--fraca);font:400 var(--miudo) var(--letra)}
+.rodape .miolo{display:flex;flex-wrap:wrap;gap:0 var(--e5);align-items:center}
+.rodape a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:900px){.alto{min-height:88px}.alto svg{height:32px}}
 
-@media (max-width:1366px){.dentro{max-width:none}}
-@media (max-width:1180px){.emblema{display:none}.placa{padding:40px 60px 44px}.corpo{padding:16px 80px 64px}.rodape{padding:24px 80px 36px}}
-@media (max-width:900px){.passos>li{grid-template-columns:44px minmax(0,1fr);row-gap:16px}.passos figure{grid-column:2}}
-@media (max-width:600px){
-body{font-size:17px;line-height:26px}
-.placa{margin:10px;padding:24px 22px 26px;border-radius:16px}
-.placa::before{inset:7px;border-radius:10px}
-h1{font-size:34px;line-height:38px;margin:26px 0 12px}
-.sub{font-size:17px;line-height:25px}
-.baixar{margin-top:20px}
-.baixar .linha{gap:10px}
-.botao,.baixar .linha .botao{width:100%;min-width:0}
-.baixar .legenda{flex-basis:100%}
-.outros{margin-top:16px}
-.lista{padding:2px 12px}
-.lista li{grid-template-columns:minmax(0,1fr) auto;align-items:start}
-.lista a,.lista .sem{font-size:14px;line-height:22px}
-.corpo{padding:12px 20px 48px}
-.corpo>section+section{margin-top:44px}
-.corpo h2{font-size:25px;line-height:31px;margin-bottom:18px}
-.golpe{padding:18px 18px 20px}
-.golpe h2{font-size:22px;line-height:28px}
-.golpe p{font-size:18px;line-height:27px}
-.passos>li{grid-template-columns:36px minmax(0,1fr);column-gap:14px}
-.passos>li::before{width:36px;height:36px;font-size:19px}
-.passos h3{font-size:20px;line-height:27px;margin-top:3px}
-.passos figure{grid-column:1 / -1}
-.des{padding:14px}
-.d-placa .n{font-size:32px;line-height:40px}
-.d-azul .bts{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:8px}
-.d-azul .bts span:not(.marc){text-align:center}
-.d-azul .bts .marc{margin:0!important}
-.d-azul .bts span:last-child{grid-column:1}
-.rodape{padding:24px 20px 36px}
+/* BAIXAR: o mais forte da página. Um por tela. Veste o mesmo esmalte e o mesmo filete da placa */
+.baixar{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;
+  padding:16px 32px;border:0;border-radius:var(--raio-baixar);cursor:pointer;text-decoration:none;text-align:center;
+  font:700 20px/26px var(--letra);color:var(--na-placa);background:var(--acao) linear-gradient(var(--esmalte-alto),var(--esmalte-baixo))}
+.baixar::before{content:"";position:absolute;inset:4px;border:1px solid var(--esmalte-fio);border-radius:8px;pointer-events:none}
+.baixar svg{width:22px;height:22px;flex:none}
+.baixar:hover{color:var(--na-placa);background:var(--acao-sobre)}
+.baixar:active{background:var(--acao-apertada)}
+.ao-lado{color:var(--fraca);font:400 var(--miudo) var(--letra)}              /* "Ubuntu, 4 MB. Arquivo .deb." */
+.leva{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e3) var(--e5)}  /* o botão e o que vai ao lado dele */
+@media (min-width:600px){.baixar{min-width:340px}}
+@media (min-width:900px){.baixar{min-height:72px;font-size:22px;line-height:28px}}
+@media (max-width:599px){.baixar{width:100%;padding-inline:16px}}
+
+/* Os outros botões: sempre lisos e menores que o de baixar */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:0;cursor:pointer;
+  border-radius:var(--raio-botao);background:var(--acao);color:var(--na-acao);font:700 17px/24px var(--letra);text-align:center;text-decoration:none}
+.botao:hover{background:var(--acao-sobre);color:var(--na-acao)}
+.botao:active{background:var(--acao-apertada)}
+.botao.contorno{background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--borda)}
+.botao.contorno:hover{background:var(--quieto-sobre)}
+.botao.contorno:active{background:var(--quieto-apertado)}
+.botao.encerrar{background:var(--encerrar);color:#fff}
+.botao.encerrar:hover{background:var(--encerrar-sobre)}
+.botao.encerrar:active{background:var(--encerrar-apertado)}
+.liga{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--acao);
+  font:400 var(--corpo) var(--letra);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}  /* ação com cara de link */
+.liga:hover{color:var(--acao-sobre);text-decoration-thickness:2px}
+summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
+.parado{cursor:default;pointer-events:none}                                  /* botão que é só desenho: <span class="botao parado"> */
+
+/* Em breve: nunca tem forma de botão. Anel vazio = espera, o mesmo sinal do programa */
+.selo-breve{color:var(--fraca);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.selo-breve::before{content:"";width:10px;height:10px;border:2px solid var(--fraca);border-radius:50%}
+
+/* GOLPE: a única área amarela da página. .curto vai colado ao botão de baixar, sem rolar */
+.golpe{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--e4);row-gap:var(--e2);background:var(--golpe-fundo);
+  border-radius:12px;padding:var(--e5)}
+.golpe>svg{width:32px;height:32px}
+.golpe>:not(svg){grid-column:2;max-width:60ch}
+.golpe>svg+*{grid-row:1}
+.golpe.curto{grid-template-columns:24px minmax(0,1fr);column-gap:var(--e3);padding:12px 16px;font:400 var(--miudo) var(--letra);max-width:560px}
+.golpe.curto>svg{width:24px;height:24px}
+@media (max-width:599px){.golpe{padding:var(--e4);column-gap:var(--e3)}}
+
+/* Lista de sistemas, em "Meu aparelho é outro" */
+.sistemas{border-top:1px solid var(--fio);max-width:640px}
+.sistemas>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--e4);align-items:center;min-height:64px;padding-block:var(--e2);border-bottom:1px solid var(--fio)}
+.sistemas b{display:block}
+.sistemas a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;min-width:64px;font-weight:700}
+
+/* Passos: só para o que é sequência de verdade */
+.passos{counter-reset:p;display:grid;gap:var(--e5)}
+.passos>li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--e3)}
+.passos>li::before{content:counter(p);font:700 var(--nome) var(--letra);color:var(--acao)}
+.passos>li>*{grid-column:2}
+
+/* A linha do Terminal. A linha quebra; nunca rola de lado */
+.terminal{background:var(--fundo);border:1px solid var(--fio);border-radius:var(--raio-botao);padding:var(--e4);display:grid;gap:var(--e4);justify-items:start}
+.terminal code{font:400 15px/24px ui-monospace,"Ubuntu Mono",Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+
+/* ---------- As peças de desenho ---------- */
+/* O palco: a mesa onde o programa aparece. Um por dobra. As peças de dentro medem pela largura que recebem */
+.palco{background:var(--mesa);border-radius:var(--raio-palco);padding:var(--e4);display:grid;place-items:center;min-width:0;overflow:clip}
+.palco>*{min-width:0}
+@media (min-width:900px){.palco{padding:var(--e7)}}
+.exemplo-aviso{color:var(--tinta);font:400 var(--miudo) var(--letra)}         /* "Demonstração. Nada acontece no seu computador." */
+
+/* Janela do Corpdesk. Sem minimizar nem fechar: é desenho, não programa */
+.janela{width:100%;max-width:440px;background:var(--fundo);border-radius:var(--raio-janela);box-shadow:var(--sombra-janela);overflow:hidden;color:var(--tinta);
+  font:400 16px/23px var(--letra);text-align:left}
+.janela>.barra{display:flex;align-items:center;gap:8px;height:34px;padding-inline:12px;background:#e6edf0;font-size:14px;line-height:20px}
+.janela>.barra svg{width:16px;height:16px}
+.janela>.dentro{padding:16px;display:grid;gap:12px}
+.janela .botoes>*{flex:1 1 auto;padding-inline:14px;font-size:16px}
+.janela .estado{padding-inline:20px 0}
+
+/* A placa do número. O número cresce com a placa; não se copia, porque é exemplo */
+.placa{container-type:inline-size;position:relative;color:var(--na-placa);border-radius:var(--raio-placa);padding:20px 20px 16px;
+  background:var(--esmalte-baixo) linear-gradient(var(--esmalte-alto),var(--esmalte-baixo))}
+.placa::before{content:"";position:absolute;inset:5px;border:1px solid var(--esmalte-fio);border-radius:7px;pointer-events:none}
+.placa .diz{padding-right:88px;min-height:46px}                              /* o espaço da etiqueta */
+.placa .rotulo{color:var(--na-placa-fraca);margin-top:16px}
+.placa .numero{font-weight:700;font-size:clamp(30px,15.6cqi,88px);line-height:1.2;letter-spacing:-.01em;margin-left:-.03em;white-space:nowrap;user-select:none}
+.etiqueta{position:absolute;right:16px;top:18px;background:var(--luz);color:var(--tinta);border-radius:4px;padding:1px 8px;font:700 15px/22px var(--letra)}
+/* A senha é papel, porque troca; a placa não */
+.senha{background:var(--papel);border:1px solid var(--fio);border-radius:8px;padding:10px 19px;user-select:none}
+.senha .rotulo{color:var(--fraca)}
+.senha .valor{font:700 26px/34px var(--letra)}
+/* Estado: a forma muda com a cor. Cheio = pronto, anel = espera, losango = precisa de você */
+.estado{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:10px}
+.estado::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--pronto)}
+.estado.espera::before{background:none;border:2px solid var(--fraca)}
+.estado.atencao::before{background:var(--atencao);border-radius:1px;transform:rotate(45deg) scale(.86)}
+.estado>*{grid-column:2}
+
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.botoes.iguais>*{flex:1 1 130px}                                             /* Permitir e Recusar: mesmo tamanho, sempre */
+
+/* Pedido. A linha no alto é o prazo do programa; na página fica parada */
+.pedido{position:relative;width:100%;max-width:440px;background:var(--fundo);border-radius:var(--raio-janela);box-shadow:var(--sombra-janela);overflow:hidden;
+  padding:32px 24px 24px;font:400 17px/25px var(--letra);color:var(--tinta);text-align:left}
+.pedido::before{content:"";position:absolute;left:0;top:0;width:72%;height:6px;background:var(--atencao)}
+.pedido .quem{font:700 28px/34px var(--letra);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pedido .cuidado{color:var(--fraca);margin-top:var(--e2)}
+.pedido .botoes{margin-top:20px}
+
+/* Faixa com Encerrar. Colada no alto da .tela, como no programa; nunca no alto da página */
+.faixa{display:flex;align-items:center;gap:12px;width:100%;max-width:620px;min-height:56px;padding:6px 6px 6px 16px;background:var(--noite);color:var(--na-noite);
+  border-radius:0 0 8px 8px;font:400 16px/21px var(--letra);text-align:left}
+.faixa::before{content:"";flex:none;width:9px;height:9px;background:var(--luz);transform:rotate(45deg)}
+.faixa .quem{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.faixa .tempo{color:var(--na-noite-fraca)}
+.faixa .botao{min-height:44px;padding:8px 16px;font-size:16px;flex:none}
+@media (max-width:599px){.faixa{gap:9px;padding-left:12px;font-size:15px;line-height:20px}.faixa .botao{padding-inline:12px}}
+
+/* A tela de um computador e a de um celular, para pôr as peças dentro. Altura fixa por conta de quem usa: a página não pula */
+.tela{width:100%;background:#a9c8d4;border-radius:10px;overflow:hidden;display:grid;justify-items:center;align-content:start;gap:var(--e5);
+  padding:0 var(--e2) var(--e5);box-shadow:0 0 0 6px var(--noite)}
+.celular{width:100%;max-width:220px;aspect-ratio:9/18;background:var(--fundo);border-radius:22px;overflow:hidden;padding:20px 14px;box-shadow:0 0 0 6px var(--noite);
+  font:400 15px/21px var(--letra);text-align:left}
+
+/* Onde clicar: o número do clique, ao lado do alvo. Para os cliques do Edge e do Windows */
+.clique{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--luz);color:var(--tinta);
+  box-shadow:0 0 0 2px var(--tinta);font:700 16px/1 var(--letra)}
+/* Janela dos outros (Edge, Windows): cinza, sem logotipo, para não se passar por eles */
+.alheia{width:100%;max-width:440px;background:#fff;color:var(--tinta);border-radius:var(--raio-janela);box-shadow:var(--sombra-janela);padding:16px;font:400 16px/23px var(--letra);text-align:left}
+
+/* Movimento: só responde a um clique. Nada entra sozinho, nada anda ao rolar */
+@media (prefers-reduced-motion:no-preference){
+  .baixar,.botao{transition:background-color var(--tempo)}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.baixar,.botao,.placa,.janela,.pedido,.faixa,.golpe,.alheia{border:1px solid}}
+
+/* ===== As telas: um passo por vez ===== */
+/* A dobra: a instrução à esquerda, o desenho à direita. No celular, o desenho vem depois */
+.a-dobra{display:grid;gap:var(--e6);padding-top:var(--e2)}
+.a-lado{min-width:0;display:grid;align-content:start;justify-items:start}
+.a-lado>*{min-width:0}
+.a-palco{width:100%}
+.a-palco .desenhos{width:100%;display:grid;gap:var(--e5);justify-items:center}
+@media (min-width:900px){
+  .a-dobra{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;padding-top:var(--e4)}
+  .a-dobra.a-so{grid-template-columns:minmax(0,1fr);gap:var(--e5)}
+  .a-palco{padding:36px;min-height:520px}
+}
+@media (max-width:899px){.alto{min-height:56px}}
+
+/* O passo: é o que a pessoa diz ao telefone */
+.a-passo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font:700 var(--nome) var(--letra);color:var(--acao)}
+.a-passo .de{font-weight:400;color:var(--fraca);letter-spacing:0}
+.a-passo.grande{font:700 var(--cartaz) var(--letra);letter-spacing:-.022em}
+.a-trilha{display:inline-flex;align-items:center;gap:7px}
+.a-trilha i{width:11px;height:11px;border-radius:6px;border:2px solid var(--fraca)}
+.a-trilha .feito{border:0;background:var(--pronto)}
+.a-trilha .aqui{border:0;background:var(--acao);width:30px}
+.a-lado h1{outline:0}
+.a-lado h1 .t{display:block}
+.a-passo~.t{margin-top:6px}
+.a-texto{margin-top:var(--e3);display:grid;gap:var(--e3)}
+.a-acao{margin-top:20px;width:100%}
+.a-golpe{margin-top:var(--e4)}
+.a-liga{margin-top:var(--e2)}
+@media (min-width:900px){.a-acao{margin-top:28px}.a-golpe{margin-top:20px}.a-passo~.t{margin-top:var(--e3)}.a-texto{margin-top:var(--e4)}}
+@media (max-width:599px){.leva{gap:6px}.a-acao{margin-top:14px}.a-golpe{margin-top:12px}.a-ajuste{margin-top:8px;line-height:21px}.golpe.curto{line-height:21px}.leva>.ao-lado{width:100%;text-align:center}.leva>.botao{width:100%}.leva br{display:none}}
+
+/* O ajuste do Ubuntu: avisado antes de baixar, feito no passo 2 */
+.a-ajuste{border-left:3px solid var(--borda);padding-left:13px;font:400 var(--miudo) var(--letra);max-width:560px}
+@media (min-width:600px){.a-ajuste{margin-top:var(--e4)}}
+.a-ordem{list-style:decimal;padding-left:24px;display:grid;gap:6px}
+.a-ordem li::marker{font-weight:700;color:var(--acao)}
+.a-entrada{display:grid;gap:12px}
+.a-entrada .campo{border:1px solid var(--borda);border-radius:6px;color:var(--fraca);padding:8px 12px}
+.a-entrada .engrena{margin-top:20px;padding-right:0}.a-entrada .canto{justify-content:flex-end}
+.a-entrada .canto svg{width:20px;height:20px}
+.a-abre{width:100%;margin-top:var(--e2)}
+
+/* O recado pronto */
+.a-recado{margin-top:20px;max-width:560px;border:1px solid var(--borda);border-radius:4px 16px 16px 16px;padding:14px 18px;user-select:all}
+.a-aviso{font:400 var(--miudo) var(--letra);color:var(--fraca)}
+.a-aviso:empty{display:none}
+
+/* O pé do passo */
+.a-pe.a-junto{margin-top:var(--e2)}
+.passos p{max-width:66ch}
+.a-so-um{margin-bottom:var(--e5)}
+.a-que-frase{margin-bottom:var(--e5)}
+.a-link{display:inline-flex;align-items:center;min-height:44px}
+.a-pe{margin-top:var(--e4);display:flex;flex-wrap:wrap;gap:0 var(--e5)}
+.a-pare{margin-top:var(--e4)}
+
+/* Os quatro cliques do Edge: de cima para baixo e à esquerda, porque o aviso do Edge abre no alto, à direita */
+.a-cliques{margin-top:20px;width:100%;max-width:680px;padding:var(--e4)}
+.a-tira{width:100%;display:grid;gap:var(--e4)}
+.a-tira li{display:grid;gap:var(--e2);min-width:0}
+.a-tira .diz{display:flex;align-items:center;gap:12px;font-weight:700}
+.a-tira .alheia{max-width:none;padding:12px;font-size:15px;line-height:20px}
+@media (min-width:600px){.a-tira{gap:12px}.a-tira li{grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:var(--e5);align-items:center}}
+.a-lin{display:flex;align-items:center;gap:10px}
+.a-lin .cresce{flex:1 1 auto;min-width:0}
+.a-alvo{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border:1px solid var(--borda);border-radius:5px;background:#fff;font-weight:700}
+.a-alvo.aqui{background:var(--golpe-fundo);box-shadow:0 0 0 2px var(--tinta);border-color:transparent}
+.a-alvo.fraco{font-weight:400;color:var(--fraca)}
+.a-alvo svg{width:14px;height:14px}
+.a-menu{display:grid;gap:6px}
+.a-menu .a-alvo{justify-content:flex-start}
+.a-partido{display:inline-flex}.a-partido .a-alvo:first-child{border-radius:5px 0 0 5px;border-right:0}.a-partido .a-alvo:last-child{border-radius:0 5px 5px 0}
+.a-sobre{position:relative;background:var(--quieto-sobre);border-radius:6px;margin:-4px;padding:10px}
+.a-sobre>svg{position:absolute;right:12px;bottom:-12px;width:26px;height:26px}
+
+/* As perguntas do Windows, o Terminal e o celular */
+.a-cena{width:100%;display:grid;gap:var(--e2);justify-items:center}
+.a-cena>.legenda{justify-self:stretch;max-width:440px;margin-inline:auto;width:100%;font:700 var(--miudo) var(--letra)}
+.a-cena .alheia .tt{font:700 19px/25px var(--letra)}
+.a-cena .alheia .bts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+.a-term{width:100%;max-width:440px;border-radius:var(--raio-janela);overflow:hidden;box-shadow:var(--sombra-janela);background:var(--noite);color:var(--na-noite)}
+.a-term .cab{background:#2a3a43;padding:7px 14px;font:400 15px/22px var(--letra)}
+.a-term pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/23px ui-monospace,"Ubuntu Mono",Consolas,monospace}
+.a-term .q{color:var(--na-noite-fraca)}
+.a-programa{display:flex;align-items:center;gap:14px;font-weight:700;font-size:18px}
+.a-programa svg{width:44px;height:44px}
+.a-cel .campo{border:1px solid var(--borda);border-radius:8px;background:#fff;color:var(--fraca);padding:11px 12px;margin-top:10px}
+.a-cel .marca{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:36px}
+.a-cel .marca svg{width:22px;height:22px}
+.a-cel .tt{font:700 19px/24px var(--letra)}
+.a-cel .botao{width:100%;margin-top:12px;font-size:16px}
+.a-tela{padding:0;max-width:440px}.a-tela .faixa{font-size:15px;line-height:20px;gap:9px;padding-left:12px;border-radius:0}.a-tela .faixa .botao{padding-inline:12px}
+.a-tela .fundo{height:96px}
+
+/* Seções da página inteira */
+.a-secao{margin-top:var(--entre)}
+.a-ajuda{display:grid;gap:var(--e6)}
+.a-ajuda .t-titulo,.a-que .t-titulo{margin-bottom:var(--e3)}
+.a-falas{border-top:1px solid var(--fio)}
+.a-falas li{border-bottom:1px solid var(--fio);padding-block:var(--e4);font:700 var(--nome) var(--letra);text-wrap:balance}
+.a-falas-tit{color:var(--fraca);margin-bottom:var(--e3)}
+.a-respostas{border-top:1px solid var(--fio)}
+.a-respostas>div{border-bottom:1px solid var(--fio);padding-block:var(--e4);display:grid;gap:4px}
+.a-respostas dt{font-weight:700}
+.a-respostas dd{max-width:58ch}
+.a-que{display:grid;gap:var(--e6)}
+.a-que .palco{padding-block:var(--e5)}
+@media (min-width:900px){
+  .a-ajuda{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px}
+  .a-que{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:64px;align-items:start}
+  .a-que .palco{padding:36px}
+  .a-respostas>div{grid-template-columns:190px minmax(0,1fr);gap:24px;padding-block:20px}
+}
+
+/* A lista com todos os passos */
+.a-todos{margin-top:var(--e5)}
+.a-escolha{display:inline-flex;flex-wrap:wrap;gap:var(--e2);margin-bottom:var(--e4)}
+.a-escolha [aria-pressed=true]{background:var(--acao);color:#fff;box-shadow:none}
+.a-lista-passos>li{display:grid;gap:var(--e4);padding-block:var(--e5);border-top:1px solid var(--fio)}
+.a-lista-passos .a-texto{margin-top:var(--e2)}
+.a-lista-passos .num{color:var(--acao)}
+@media (min-width:900px){.a-lista-passos>li{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;padding-block:var(--e6)}.a-lista-passos .a-palco{min-height:0}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sinal" viewBox="8 8 48 48"><path d="M20.16 23.86A7.4 7.4 0 0 1 34.96 23.86A7.4 7.4 0 0 1 20.16 23.86ZM13.5 52.72V49.02A14.06 14.06 0 0 1 27.56 34.96H35.7A5.18 5.18 0 0 0 40.88 29.78V25.34H50.5V33.48C50.5 42.36 45.32 44.58 45.32 52.72Z" fill="#fff"/><path d="M40.88 22.38V16.09A4.81 4.81 0 0 1 50.5 16.09V22.38Z" fill="#45E07F"/></symbol><symbol id="icone" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A6C9C"/><use href="#sinal" x="8" y="8" width="48" height="48"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="icone" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0A6C9C"/><path d="M4 6A2 2 0 0 1 8 6A2 2 0 0 1 4 6ZM3 14V13A4 4 0 0 1 7 9H9A1 1 0 0 0 10 8V6H13V9C13 11.5 12 12 12 14Z" fill="#fff"/><path d="M10 5V3.5A1.5 1.5 0 0 1 13 3.5V5Z" fill="#45E07F"/></symbol>
+<symbol id="desce" viewBox="0 0 22 22"><path d="M11 3v10M6.5 9 11 13.5 15.5 9M4 18.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="abaixo" viewBox="0 0 14 14"><path d="M2.5 4.5 7 9.5l4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pontos" viewBox="0 0 14 14"><path d="M2 7h.01M7 7h.01M12 7h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><path d="M6 2v17l4.3-4 2.7 6.5 3.2-1.4-2.7-6.3H20Z" fill="#fff" stroke="#10242d" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="engrenagem" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 1.5v3M10 15.500v3M1.500 10h3M15.500 10h3M4 4l2.100 2.100M13.900 13.900 16 16M4 16l2.100-2.100M13.900 6.100 16 4" stroke="currentColor" stroke-width="2.600"/></symbol>
+<symbol id="cuidado" viewBox="0 0 32 32"><path d="M16 4 29.5 27.5h-27Z" fill="#ffc24a" stroke="#10242d" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.5 12h3l-.6 8h-1.8Zm1.5 9.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4Z" fill="#10242d"/></symbol>
+</svg>
 
-<header class="placa"><div class="dentro">
-<div class="marca"><svg aria-hidden="true"><use href="#sinal"/></svg>Corpdesk</div>
-<h1>Receba ajuda de longe, de quem você permitir</h1>
-<p class="sub" id="sub">Você passa um número a quem vai ajudar e clica em Permitir. Você encerra quando quiser.</p>
-<div class="baixar" id="baixar" aria-live="polite">
-<!-- O script abaixo escolhe o botão pelo aparelho. Sem JavaScript, fica só este aviso. -->
-<div class="linha"><span class="legenda">Para ver o botão de baixar, abra esta página num navegador comum, como Chrome, Edge ou Firefox.</span></div>
+<a class="botao pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="alto miolo"><a href="./" aria-label="Corpdesk, voltar ao começo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" width="270" height="64" aria-hidden="true"><!-- Nome em curvas a partir da fonte Nunito, licença OFL 1.1 --><circle cx="25" cy="21" r="10" fill="#0A6C9C"/><path d="M6 60V55A19 19 0 0 1 25 36H36A7 7 0 0 0 43 29V23H56V34C56 46 49 49 49 60Z" fill="#0A6C9C"/><path d="M43 19V10.5A6.5 6.5 0 0 1 56 10.5V19Z" fill="#17A34A"/><path d="M93.75 47.96Q88.82 47.96 85.3 46.01Q81.77 44.07 79.89 40.52Q78 36.97 78 32.17Q78 28.57 79.08 25.68Q80.15 22.78 82.18 20.71Q84.21 18.64 87.14 17.53Q90.07 16.41 93.75 16.41Q95.95 16.41 98.18 16.95Q100.4 17.49 102.09 18.5Q103.16 19.11 103.55 20.01Q103.93 20.92 103.77 21.82Q103.61 22.72 103.04 23.39Q102.46 24.05 101.58 24.23Q100.7 24.4 99.65 23.82Q98.33 23.06 96.91 22.71Q95.48 22.36 93.98 22.36Q91.09 22.36 89.11 23.5Q87.14 24.65 86.14 26.82Q85.15 28.99 85.15 32.17Q85.15 35.31 86.14 37.52Q87.14 39.73 89.11 40.87Q91.09 42.02 93.98 42.02Q95.38 42.02 96.84 41.67Q98.3 41.33 99.64 40.59Q100.76 40.02 101.65 40.18Q102.54 40.34 103.12 40.96Q103.7 41.59 103.87 42.46Q104.04 43.34 103.69 44.21Q103.34 45.08 102.38 45.67Q100.75 46.75 98.42 47.36Q96.09 47.96 93.75 47.96ZM118.03 47.96Q114.6 47.96 112.06 46.61Q109.52 45.27 108.11 42.76Q106.7 40.25 106.7 36.83Q106.7 34.25 107.5 32.21Q108.29 30.17 109.79 28.71Q111.28 27.25 113.37 26.49Q115.46 25.73 118.03 25.73Q121.46 25.73 124 27.07Q126.53 28.42 127.94 30.91Q129.35 33.4 129.35 36.83Q129.35 39.41 128.56 41.46Q127.76 43.52 126.27 44.98Q124.77 46.44 122.69 47.2Q120.6 47.96 118.03 47.96ZM118.03 43.06Q119.43 43.06 120.49 42.38Q121.55 41.7 122.15 40.32Q122.75 38.94 122.75 36.83Q122.75 33.64 121.44 32.14Q120.13 30.63 118.03 30.63Q116.64 30.63 115.57 31.3Q114.5 31.96 113.91 33.33Q113.31 34.7 113.31 36.83Q113.31 39.99 114.61 41.52Q115.92 43.06 118.03 43.06ZM136.43 47.87Q134.8 47.87 133.93 47.02Q133.07 46.16 133.07 44.54V29.12Q133.07 27.5 133.91 26.66Q134.74 25.82 136.28 25.82Q137.81 25.82 138.64 26.66Q139.47 27.5 139.47 29.12V31.38H139.04Q139.55 28.78 141.34 27.34Q143.14 25.91 145.97 25.73Q147.04 25.67 147.63 26.28Q148.21 26.89 148.27 28.35Q148.33 29.68 147.71 30.47Q147.09 31.26 145.61 31.41L144.62 31.5Q142.15 31.73 140.95 32.95Q139.74 34.17 139.74 36.46V44.54Q139.74 46.16 138.9 47.02Q138.05 47.87 136.43 47.87ZM153.93 55.69Q152.35 55.69 151.51 54.85Q150.67 54 150.67 52.39V29.12Q150.67 27.5 151.5 26.66Q152.34 25.82 153.87 25.82Q155.45 25.82 156.29 26.66Q157.12 27.5 157.12 29.12V32.08L156.65 30.36Q157.28 28.29 159.26 27.01Q161.24 25.73 163.83 25.73Q166.59 25.73 168.7 27.07Q170.81 28.42 171.99 30.9Q173.17 33.37 173.17 36.83Q173.17 40.25 171.99 42.76Q170.81 45.27 168.72 46.61Q166.62 47.96 163.83 47.96Q161.3 47.96 159.34 46.73Q157.39 45.49 156.7 43.52H157.22V52.39Q157.22 54 156.37 54.85Q155.51 55.69 153.93 55.69ZM161.84 43.06Q163.25 43.06 164.31 42.38Q165.37 41.7 165.97 40.32Q166.56 38.94 166.56 36.83Q166.56 33.64 165.26 32.14Q163.95 30.63 161.84 30.63Q160.45 30.63 159.39 31.3Q158.32 31.96 157.72 33.33Q157.12 34.7 157.12 36.83Q157.12 39.99 158.43 41.52Q159.74 43.06 161.84 43.06Z" fill="#14202B"/><path d="M185.13 47.96Q182.37 47.96 180.26 46.61Q178.15 45.27 176.97 42.76Q175.79 40.25 175.79 36.83Q175.79 33.37 176.97 30.9Q178.15 28.42 180.25 27.07Q182.36 25.73 185.13 25.73Q187.65 25.73 189.6 26.95Q191.54 28.17 192.22 30.14H191.73V19.81Q191.73 18.19 192.57 17.34Q193.42 16.5 194.99 16.5Q196.57 16.5 197.43 17.34Q198.29 18.19 198.29 19.81V44.54Q198.29 46.16 197.46 47.02Q196.63 47.87 195.05 47.87Q193.47 47.87 192.64 47.02Q191.8 46.16 191.8 44.54V41.58L192.28 43.3Q191.65 45.4 189.68 46.68Q187.71 47.96 185.13 47.96ZM187.11 43.06Q188.51 43.06 189.57 42.38Q190.63 41.7 191.23 40.32Q191.83 38.94 191.83 36.83Q191.83 33.64 190.52 32.14Q189.22 30.63 187.11 30.63Q185.72 30.63 184.65 31.3Q183.59 31.96 182.99 33.33Q182.39 34.7 182.39 36.83Q182.39 39.99 183.7 41.52Q185 43.06 187.11 43.06ZM214.12 47.96Q210.36 47.96 207.64 46.6Q204.92 45.24 203.45 42.74Q201.98 40.25 201.98 36.85Q201.98 33.54 203.39 31.06Q204.8 28.57 207.28 27.15Q209.76 25.73 212.93 25.73Q215.25 25.73 217.12 26.49Q219 27.25 220.33 28.66Q221.67 30.08 222.37 32.09Q223.07 34.1 223.07 36.6Q223.07 37.43 222.55 37.84Q222.04 38.25 221.02 38.25H207.39V34.87H218.33L217.65 35.46Q217.65 33.67 217.13 32.49Q216.62 31.3 215.64 30.69Q214.66 30.07 213.21 30.07Q211.62 30.07 210.48 30.81Q209.34 31.55 208.74 32.94Q208.14 34.32 208.14 36.3V36.63Q208.14 39.96 209.67 41.51Q211.19 43.06 214.26 43.06Q215.31 43.06 216.64 42.8Q217.97 42.55 219.16 41.98Q220.18 41.5 220.94 41.66Q221.71 41.83 222.14 42.38Q222.57 42.93 222.64 43.68Q222.7 44.42 222.32 45.14Q221.93 45.86 221.04 46.33Q219.53 47.16 217.69 47.56Q215.84 47.96 214.12 47.96ZM234.77 47.96Q232.86 47.96 230.84 47.62Q228.81 47.27 227.17 46.44Q226.29 46.01 225.92 45.34Q225.55 44.67 225.59 43.97Q225.64 43.27 226.05 42.72Q226.46 42.17 227.13 41.96Q227.81 41.76 228.64 42.1Q230.4 42.85 231.9 43.15Q233.39 43.46 234.8 43.46Q236.65 43.46 237.52 42.86Q238.38 42.27 238.38 41.31Q238.38 40.48 237.81 40.04Q237.24 39.6 236.15 39.4L231.57 38.59Q228.88 38.1 227.44 36.62Q225.99 35.13 225.99 32.76Q225.99 30.6 227.2 29.02Q228.41 27.45 230.56 26.59Q232.7 25.73 235.47 25.73Q237.41 25.73 239.05 26.09Q240.69 26.44 242.24 27.23Q243.03 27.61 243.34 28.25Q243.65 28.9 243.54 29.6Q243.43 30.3 243.01 30.86Q242.58 31.42 241.9 31.6Q241.22 31.77 240.35 31.41Q238.96 30.78 237.78 30.51Q236.61 30.23 235.56 30.23Q233.59 30.23 232.71 30.84Q231.84 31.45 231.84 32.43Q231.84 33.16 232.34 33.66Q232.85 34.16 233.89 34.33L238.47 35.14Q241.28 35.64 242.75 37.05Q244.23 38.47 244.23 40.89Q244.23 44.22 241.64 46.09Q239.06 47.96 234.77 47.96ZM250.95 47.87Q249.37 47.87 248.53 47.02Q247.68 46.16 247.68 44.54V19.81Q247.68 18.19 248.53 17.34Q249.37 16.5 250.95 16.5Q252.52 16.5 253.38 17.34Q254.24 18.19 254.24 19.81V35.01H254.33L260.6 28.01Q261.56 26.92 262.36 26.37Q263.15 25.82 264.51 25.82Q265.87 25.82 266.6 26.5Q267.32 27.19 267.34 28.19Q267.36 29.18 266.48 30.19L259.82 37.58V35.1L267.19 43.63Q268.06 44.65 267.94 45.64Q267.83 46.63 267.04 47.25Q266.24 47.87 265.03 47.87Q263.55 47.87 262.68 47.32Q261.8 46.77 260.85 45.61L254.33 38.3H254.24V44.54Q254.24 47.87 250.95 47.87Z" fill="#0A6C9C"/></svg></a></header>
+<main id="conteudo" tabindex="-1">
+<div id="dobra">
+<!-- O script escolhe a tela pelo aparelho. Sem JavaScript fica esta, com os links de verdade e os passos do Ubuntu. -->
+<noscript><style>.so-js{display:none!important}</style><div class="miolo a-dobra a-so"><div class="a-lado">
+<h1 class="t-cartaz">Receba ajuda de longe, de quem você permitir</h1>
+<p class="t-frase a-texto">Baixe, passe um número a quem vai ajudar e clique em Permitir. Você encerra quando quiser.</p>
+<div class="golpe curto a-golpe"><svg aria-hidden="true"><use href="#cuidado"/></svg><p><b>Alguém ligou sem você pedir e mandou instalar? Não instale: pode ser golpe.</b> Desligue e ligue você para quem você conhece. Nunca passe senha de banco.</p></div>
+<ul class="sistemas a-acao">
+<li><span><b>Windows 10 ou 11</b>Para receber ajuda</span><span class="selo-breve">em breve</span></li>
+<!-- Com o Windows ligado, no lugar da linha de cima:
+<li><span><b>Windows 10 ou 11</b>Para receber ajuda, 12 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe" download>Baixar</a></li>
+-->
+<li><span><b>Ubuntu</b>Para receber ajuda, 4 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb" download>Baixar</a></li>
+<li><span><b>Celular Android</b>App de quem ajuda, 6 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk" download>Baixar</a></li>
+</ul>
+<h2 class="t-titulo a-secao">Os passos no Ubuntu</h2>
+<ol class="passos a-acao">
+<li><p><b>Baixe para Ubuntu,</b> na lista acima.</p></li>
+<li><p><b>Entre no Ubuntu pelo Xorg.</b> Salve o que estiver aberto e, no menu de desligar, clique em Encerrar sessão. Clique no seu nome, depois na engrenagem, no canto de baixo, e escolha a opção que tem “Xorg” no nome. Sem isso, quem ajuda não vê a sua tela. Os Ubuntu mais novos podem não ter essa opção, e aí ainda não dá para receber ajuda.</p></li>
+<li><div><p><b>Instale pelo Terminal.</b> Cole esta linha e aperte Enter. Ele pede a senha do computador.</p><div class="terminal a-golpe"><code>cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></div><p class="a-golpe">Quando terminar, procure Corpdesk na lista de programas e abra.</p></div></li>
+<li><p><b>Passe o número a quem vai ajudar.</b> São 9 dígitos, na janela do Corpdesk.</p></li>
+<li><p><b>É quem você chamou? Clique em Permitir.</b> Não conhece o nome? Clique em Recusar. Para parar, clique em Encerrar, na faixa do alto da tela.</p></li>
+</ol></div></div></noscript>
 </div>
-<details class="outros" id="outros"><summary>Outros sistemas</summary><ul class="lista" id="lista"></ul></details>
-<div class="emblema"><svg aria-hidden="true"><use href="#sinal"/></svg>A pessoa levanta a mão: quem deixa entrar é você.</div>
-</div></header>
 
-<main class="corpo">
-<section class="golpe" aria-labelledby="t-golpe">
-<h2 id="t-golpe"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 27 25H1Z" fill="#ffc24a" stroke="#a85f00" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.6 10h2.8l-.5 8h-1.8Zm1.4 9.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z" fill="#10242d"/></svg>Cuidado com golpe</h2>
-<p>Alguém ligou sem você pedir e mandou instalar um programa? <b>Não instale.</b> Desligue e ligue você para quem você conhece.</p>
-<p><b>Nunca passe senha de banco</b>, por telefone ou por mensagem.</p>
+<div id="resto">
+<section class="miolo a-secao" aria-labelledby="t-ajuda"><div class="a-ajuda"><div>
+<h2 class="t-titulo" id="t-ajuda">Vai ajudar alguém?</h2>
+<p class="texto">Mande este endereço e peça que a pessoa abra no computador dela. A página mostra um passo por vez, e você acompanha pelo telefone.</p>
+<div class="leva a-acao so-js"><button class="botao" type="button" data-copia="endereco">Enviar este endereço</button><span class="a-aviso" role="status"></span></div>
+<p class="texto fraca a-texto">Para ajudar, o seu aparelho precisa de um convite de quem cuida do Corpdesk.</p>
+<button class="liga a-liga so-js" type="button" data-todos aria-expanded="false" aria-controls="todos">Ver todos os passos que a pessoa vê</button>
+</div><div>
+<p class="a-falas-tit">O que dizer ao telefone</p>
+<ol class="a-falas"><li>“Abra corpdesk.corpfy.com no computador.”</li><li>“Em que passo você está?”</li><li>“Que número apareceu?”</li></ol>
+</div></div>
+<div class="a-todos" id="todos" hidden></div>
 </section>
 
-<section aria-labelledby="t-uso" id="uso">
-<h2 id="t-uso">Como se usa</h2>
-<ol class="passos">
-<li><div><h3>Abra o arquivo baixado</h3><p>Ele fica na pasta <b>Downloads</b>.<span id="so-windows"> No Windows, o nome é <b>corpdesk.exe</b>.</span></p><p class="so" id="so-ubuntu" hidden>No Ubuntu, abra o <b>Terminal</b>, cole esta linha e aperte Enter. Ele pede a senha do seu computador.<br><code style="display:block;margin-top:8px;overflow-wrap:anywhere;user-select:all">cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></p></div>
-<figure class="des" aria-hidden="true"><div class="d-baixados"><span class="arq"><svg><use href="#icone"/></svg></span><span><b id="d-arquivo">corpdesk.exe</b><span class="rot">Downloads</span></span></div></figure></li>
-
-<li id="passo-azul"><div><h3>Se o Windows mostrar uma tela azul</h3><p>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Depois, clique em <b>Sim</b>.</p><p class="so">Só faça isso se foi você que pediu ajuda.</p></div>
-<figure class="des" aria-hidden="true"><div class="d-azul"><div class="t">O Windows protegeu o computador</div><div class="x">Desenho simplificado da tela azul.</div><span class="mais">Mais informações</span><span class="marc">1</span><div class="bts"><span class="vai">Executar assim mesmo</span><span class="marc" style="margin:0 4px 0 -2px">2</span><span>Não executar</span></div></div></figure></li>
-
-<li><div><h3>Passe só o número</h3><p>Abre uma janela com um número de 9 dígitos. Passe <b>só esse número</b> a quem vai te ajudar.</p></div>
-<figure class="des" aria-hidden="true"><div class="d-janela"><div class="d-barra"><svg><use href="#icone"/></svg>Corpdesk</div><div class="d-placa"><div class="r">Número</div><div class="n">123 456 789</div></div></div></figure></li>
-
-<li><div><h3>Clique em Permitir</h3><p>Aparece um pedido com o nome da pessoa. Se é quem você chamou, clique em <b>Permitir</b>.</p><p class="so">Não conhece o nome? Não clique em Permitir.</p></div>
-<figure class="des" aria-hidden="true"><div class="d-pedido"><div class="q">Maria</div><div class="bts"><span class="sim">Permitir</span></div></div></figure></li>
-
-<li><div><h3>Para parar, clique em Encerrar</h3><p>Enquanto a pessoa está no computador, uma faixa fica no alto da tela. Clique em <b>Encerrar</b> quando quiser.</p></div>
-<figure class="des" aria-hidden="true"><div class="d-tela"><div class="d-faixa"><i></i><span><b>Maria</b></span><b class="enc">Encerrar</b></div></div></figure></li>
-</ol>
-</section>
-
-<section class="ajudar" aria-labelledby="t-ajudar">
-<h2 id="t-ajudar">Vai ajudar alguém?</h2>
-<p>Peça à pessoa que abra este endereço no computador dela: <b>corpdesk.corpfy.com</b></p>
-<p>No celular Android, você pode usar o app de quem ajuda. Ele serve para controlar um computador, não para deixar controlar o celular.</p>
-<p>Para ajudar, o seu aparelho precisa de um <b>convite</b> de quem cuida do Corpdesk.</p>
-</section>
+<section class="miolo a-secao a-que" aria-labelledby="t-que"><div>
+<h2 class="t-titulo" id="t-que">O que é o Corpdesk</h2>
+<p class="texto a-que-frase">Um programa para receber ajuda no computador, de longe. Enquanto alguém está nele, esta faixa fica no alto da tela:</p>
+<div class="palco" aria-hidden="true"><div class="tela a-tela"><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="fundo"></div></div></div>
+</div>
+<dl class="a-respostas">
+<div><dt>Quem faz</dt><dd>A corpfy, empresa brasileira.</dd></div>
+<div><dt>Quem entra</dt><dd>Só quem você permitir, ou quem recebeu de você a senha de uso único. Nada liga sozinho.</dd></div>
+<div><dt>Por onde passa</dt><dd>A conversa é cifrada de ponta a ponta: só os dois aparelhos conseguem ler. O servidor fica em São Paulo e só repassa.</dd></div>
+<div><dt>O que fica guardado</dt><dd>O número, os aparelhos que podem ajudar e um registro de cada visita, com o endereço de internet (IP) dos dois lados e sem o conteúdo.<br><a class="a-link" href="privacidade/">Ver tudo em Privacidade</a></dd></div>
+<div><dt>O que ele não faz</dt><dd>Não usa câmera nem microfone e não grava o que se digita.</dd></div>
+</dl></section>
+</div>
 </main>
-
-<footer class="rodape">
-<span>Corpdesk é um programa da corpfy. <a href="privacidade/">Privacidade</a></span>
-<span><button class="botao" type="button" id="enviar">Enviar este endereço</button> <span class="aviso-copia" id="copiado" role="status"></span></span>
-</footer>
+<footer class="rodape"><div class="miolo"><span>Corpdesk é um programa da corpfy.</span><a href="privacidade/">Privacidade</a></div></footer>
 
 <script>
-// Arquivos para baixar: uma linha por arquivo. ligado: false = o botão aparece como "em breve", sem link.
+// Arquivos para baixar: uma linha por arquivo. ligado: false = o sistema aparece como "em breve", sem link.
+// LIGAR O WINDOWS: trocar "ligado: false" por "ligado: true" muda o botão, os passos, a lista de sistemas e os textos de Mac, iPhone e Ubuntu.
+// Só uma coisa fica de fora, porque quem está sem JavaScript não lê esta tabela: no <noscript> do alto, trocar a linha do Windows pela
+// que está no comentário logo abaixo dela.
 const ARQUIVOS = {
   windows: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
   ubuntu:  { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "4 MB" },
   android: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
 };
 const ENDERECO = "corpdesk.corpfy.com";
+const LINHA = 'cd "$(xdg-user-dir DOWNLOAD)" && sudo apt install ./corpdesk.deb';
 
 (function () {
-  "use strict";
-  const ua = navigator.userAgent || "";
-  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+"use strict";
+const ua = navigator.userAgent || "";
+const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+const $ = id => document.getElementById(id);
+const usa = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const NOMES = { windows: "Windows", ubuntu: "Ubuntu", android: "Android" };
+const ligado = q => !!(ARQUIVOS[q] && ARQUIVOS[q].ligado);
+const tam = q => ARQUIVOS[q].tamanho ? ", " + ARQUIVOS[q].tamanho : "";
+const RECEBEM = ["windows", "ubuntu"].filter(ligado).map(q => NOMES[q]).join(" ou ");   // onde já dá para receber ajuda
 
-  // Qual aparelho? ?sistema=windows|ubuntu|android|mac|iphone|tv força (serve para mandar o link certo).
-  function aparelho() {
-    const forca = new URLSearchParams(location.search).get("sistema");
-    if (forca && /^(windows|ubuntu|android|mac|iphone|tv|outro)$/.test(forca)) return forca;
-    if (/Android ?TV|Google ?TV|SmartTV|SMART-TV|\bTV\b|\bAFT[A-Z0-9]|BRAVIA|HbbTV|CrKey|Roku|Tizen|Web0S|webOS|NetCast|MiBOX|\bBOX\b/i.test(ua)) return "tv";
-    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
-    if (/Android/i.test(ua) && !/Mobile/.test(ua) && navigator.maxTouchPoints === 0) return "tv";
-    if (/Android/i.test(ua) || /^Android$/i.test(plat)) return "android";
-    if (/CrOS/.test(ua) || /Chrome OS/i.test(plat)) return "outro";
-    if (/Windows NT 1\d/.test(ua) || (/^Windows$/i.test(plat) && !/Windows NT [5-6]\./.test(ua))) return "windows";
-    if (/Windows/.test(ua)) return "windows-antigo";
-    if (/Macintosh|Mac OS X/.test(ua) || /^mac/i.test(plat)) return "mac";
-    if (/Linux|X11|Ubuntu/.test(ua) || /^Linux/i.test(plat)) return "ubuntu";
-    return "outro";
-  }
+// Qual aparelho? ?sistema=windows|ubuntu|android|mac|iphone|tv|outro força (serve para mandar o link certo).
+function aparelho() {
+  const forca = new URLSearchParams(location.search).get("sistema");
+  if (forca && /^(windows|ubuntu|android|mac|iphone|tv|outro)$/.test(forca)) return forca;
+  if (/Android ?TV|Google ?TV|SmartTV|SMART-TV|\bTV\b|\bAFT[A-Z0-9]|BRAVIA|HbbTV|CrKey|Roku|Tizen|Web0S|webOS|NetCast|MiBOX|\bBOX\b/i.test(ua)) return "tv";
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
+  if (/Android/i.test(ua) && !/Mobile/.test(ua) && navigator.maxTouchPoints === 0) return "tv";
+  if (/Android/i.test(ua) || /^Android$/i.test(plat)) return "android";
+  if (/CrOS/.test(ua) || /Chrome OS/i.test(plat)) return "outro";
+  if (/Windows NT 1\d/.test(ua) || (/^Windows$/i.test(plat) && !/Windows NT [5-6]\./.test(ua))) return "windows";
+  if (/Windows/.test(ua)) return "windows-antigo";
+  if (/Macintosh|Mac OS X/.test(ua) || /^mac/i.test(plat)) return "mac";
+  if (/Linux|X11|Ubuntu/.test(ua) || /^Linux/i.test(plat)) return "ubuntu";
+  return "outro";
+}
+// Quem está no Windows com outro navegador não vê de cara os cliques do Edge; quem abre de outro aparelho, para ajudar, vê.
+const noEdge = /Edg\//.test(ua) || !/Windows/.test(ua);
 
-  const NOMES = { windows: "Windows", ubuntu: "Ubuntu", android: "Android" };
-  const BOTAO = { windows: "Baixar para Windows", ubuntu: "Baixar para Ubuntu", android: "Baixar o app de quem ajuda" };
-  const LEGENDA = {
-    windows: "Windows 10 ou 11{tam}.",
-    ubuntu: "Ubuntu{tam}. Arquivo .deb.",
-    android: "App para Android{tam}. É para quem vai <b>ajudar</b>: com ele você controla um computador. Não deixa controlar este celular.",
+/* ---------- Desenhos ---------- */
+// Se o Edge ou o Windows mudarem as palavras, é aqui (edge, windows) e nos passos logo abaixo.
+const janela = tudo => `<div class="janela"><div class="barra">${usa("icone")}Corpdesk</div><div class="dentro"><div class="placa"><span class="etiqueta">exemplo</span><p class="diz">Passe a quem vai ajudar você:</p><p class="rotulo">Número</p><p class="numero">123 456 789</p></div><div class="senha"><p class="rotulo">Senha: com ela entra direto, uma vez</p><p class="valor">abcd 1234</p></div>${tudo ? '<div class="botoes"><span class="botao parado">Copiar os dois</span><span class="botao contorno parado">Outra senha</span></div>' : ""}<p class="estado"><span>Pronto. Sem a senha, eu pergunto a você.</span></p></div></div>`;
+const pedido = () => `<div class="pedido"><p class="quem">Maria</p><p>quer ver e controlar este computador.</p><p class="cuidado">Só permita se foi você que pediu ajuda agora.</p><div class="botoes iguais"><span class="botao parado">Permitir</span><span class="botao contorno parado">Recusar</span></div></div><div class="tela a-tela"><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="fundo"></div></div>`;
+function edge() {
+  const clique = (n, diz, des) => `<li><p class="diz"><span class="clique" aria-hidden="true">${n}</span><span>${diz}</span></p><div class="alheia" aria-hidden="true">${des}</div></li>`;
+  return '<ol class="a-tira">' +
+    clique(1, "Passe o mouse sobre o aviso e clique em “…”", `<div class="a-lin a-sobre"><span class="cresce"><b>corpdesk.exe</b><br>não é baixado com frequência</span><span class="a-alvo aqui">${usa("pontos")}</span>${usa("mouse")}</div>`) +
+    clique(2, "Clique em “Manter”", '<div class="a-menu"><span class="a-alvo fraco">Excluir</span><span class="a-alvo aqui">Manter</span></div>') +
+    clique(3, "Clique na seta ao lado de “Excluir”", `<div class="a-partido"><span class="a-alvo fraco">Excluir</span><span class="a-alvo aqui">${usa("abaixo")}</span></div>`) +
+    clique(4, "Clique em “Manter mesmo assim”", '<div class="a-menu"><span class="a-alvo aqui">Manter mesmo assim</span></div>') + "</ol>";
+}
+const windows = () => `<div class="a-cena"><p class="legenda">A pergunta do Windows</p><div class="alheia"><p class="tt">Você permite este programa?</p><p>corpdesk.exe<br>Fornecedor: desconhecido</p><div class="bts"><span class="a-alvo aqui">Sim</span><span class="a-alvo fraco">Não</span></div></div></div>
+<div class="a-cena"><p class="legenda">A tela azul, se aparecer</p><div class="alheia"><p class="tt">O Windows protegeu o computador</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Mais informações</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Executar assim mesmo</span><span class="clique">2</span></span></div></div></div>`;
+const xorg = () => `<div class="a-cena"><p class="legenda">Na tela em que se põe a senha</p><div class="alheia a-entrada"><p class="tt">Seu nome</p><p class="campo">Senha</p><div class="a-lin engrena"><span class="a-menu cresce"><span class="a-alvo fraco">Ubuntu</span><span class="a-alvo aqui">Ubuntu em Xorg</span></span><span class="clique">2</span></div><div class="a-lin canto"><span class="clique">1</span><span class="a-alvo aqui">${usa("engrenagem")}</span></div></div></div>`;
+const terminal = () => `<div class="a-cena"><p class="legenda">1. No Terminal</p><div class="a-term"><div class="cab">Terminal</div><pre><span class="q">$</span> ${escapa(LINHA)}\n<span class="q">senha:</span></pre></div></div><div class="a-cena"><p class="legenda">2. Na lista de programas</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk</p></div></div>`;
+const celular = tudo => `<div class="celular a-cel"><p class="marca">${usa("icone")}Corpdesk</p><p class="tt">Entrar num computador</p><p class="campo">Número</p><p class="campo">Senha (se tiver)</p>${tudo ? '<span class="botao parado">Pedir para entrar</span>' : ""}</div>`;
+function escapa(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+/* ---------- Passos: t = título, x = texto, d = desenho, b = botões ---------- */
+const segue = (texto, contorno) => `<button class="botao${contorno ? " contorno" : ""}" type="button" data-segue>${texto}</button>`;
+const PASSO_BAIXAR = { t: "Abra " + ENDERECO + " e clique em Baixar", x: "<p>A página reconhece o computador.</p>" };
+const PASSO_NUMERO = { t: "Passe o número a quem vai ajudar", x: "<p>São 9 dígitos, na janela do Corpdesk. Leia para a pessoa, no telefone.</p><p>Se passar também a <b>senha</b>, ela entra direto, sem perguntar. Vale uma vez.</p>", d: () => janela(true), b: segue("Já passei o número") };
+const PASSO_PERMITIR = { t: "É quem você chamou? Clique em Permitir", x: '<p>O pedido mostra o nome da pessoa. <b>Não conhece o nome? Clique em Recusar.</b></p><p>Para parar, clique em <b>Encerrar</b>, na faixa do alto da tela.</p><p class="t-miudo fraca">Se a conexão cair, ela pode voltar sem novo pedido por 10 minutos, a menos que você encerre.</p>', d: pedido };
+const EDGE_TEXTO = "<p>Ele pode dizer que o arquivo não é baixado com frequência. Se foi você que pediu ajuda, siga esta ordem:</p>";
+const PASSO_EDGE = { t: "O Edge segurou o arquivo?", x: EDGE_TEXTO, d: edge, esquerda: true, b: segue("Já fiz, continuar") + segue("Não apareceu nada disso", true) };
+const PASSOS = {
+  ubuntu: [PASSO_BAIXAR,
+    { t: "Entre no Ubuntu pelo Xorg", x: `<p>Sem este ajuste, quem ajuda não vê a sua tela. <b>Esta página vai fechar</b>, então leia tudo antes:</p><ol class="a-ordem"><li>Espere o arquivo baixar e salve o que estiver aberto.</li><li>No menu de desligar, clique em <b>Encerrar sessão</b>.</li><li>Clique no seu nome. Antes de pôr a senha, clique na <b>engrenagem</b>, no canto de baixo.</li><li>Escolha a opção que tem <b>“Xorg”</b> no nome e entre.</li><li>Abra ${ENDERECO} de novo e clique em <b>Já baixei e fiz o ajuste</b>.</li></ol><p><b>Não achou essa opção?</b> Os Ubuntu mais novos podem não ter, e aí este computador ainda não consegue receber ajuda. Avise quem está ajudando você.</p>`, d: xorg, b: segue("Já entrei pelo Xorg") },
+    { t: "Instale pelo Terminal", x: `<p>Abra o <b>Terminal</b>, cole esta linha e aperte Enter:</p><div class="terminal"><code>${escapa(LINHA)}</code><button class="botao contorno" type="button" data-copia="linha">Copiar a linha</button></div><p>Ele pede a senha do computador. Quando terminar, procure <b>Corpdesk</b> na lista de programas e abra.</p>`, d: terminal, b: segue("O número apareceu") },
+    PASSO_NUMERO, PASSO_PERMITIR],
+  windows: [PASSO_BAIXAR,
+    noEdge ? PASSO_EDGE : { t: "O arquivo baixou?", x: "<p>O nome dele é <b>corpdesk.exe</b>. Espere terminar de baixar.</p>", b: segue("Baixou, continuar"), abre: ["Estou no Edge, e ele segurou o arquivo", PASSO_EDGE] },
+    { t: "Abra o arquivo corpdesk.exe", x: "<p>Ele fica na pasta <b>Downloads</b>. O Windows pergunta se você permite, e o fornecedor aparece como desconhecido. Se foi você que pediu ajuda, clique em <b>Sim</b>.</p><p><b>Veio uma tela azul antes?</b> Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>", d: windows, b: segue("O número apareceu"), duvida: true },
+    PASSO_NUMERO, PASSO_PERMITIR],
+  android: [PASSO_BAIXAR,
+    { t: "Abra o arquivo baixado", x: "<p>No app, digite o número da pessoa e toque em <b>Pedir para entrar</b>.</p><p>Na primeira vez, o app pede o <b>convite</b> de quem cuida do Corpdesk.</p>", d: () => celular(true), semNumero: true }],
+};
+const total = s => ligado(s) ? PASSOS[s].length : 1;
+
+/* ---------- Pedaços das telas ---------- */
+const TITULO = "Receba ajuda de longe, de quem você permitir";
+const FRASE = "Baixe, passe um número a quem vai ajudar e clique em Permitir. Você encerra quando quiser.";
+const palco = des => `<div class="palco a-palco" aria-hidden="true"><div class="desenhos">${des}</div></div>`;
+const frase = t => `<p class="t-frase a-texto">${t}</p>`;
+const golpe = () => `<div class="golpe curto a-golpe">${usa("cuidado")}<p><b>Alguém ligou sem você pedir e mandou instalar? Não instale: pode ser golpe.</b> Desligue e ligue você para quem você conhece. Nunca passe senha de banco.</p></div>`;
+const golpeCurto = () => `<div class="golpe curto a-golpe">${usa("cuidado")}<p><b>Ligaram sem você pedir? Pare aqui.</b> Pode ser golpe.</p></div>`;
+const outro = '<a class="liga a-liga" href="?sistema=outro" data-sistema="outro">Meu aparelho é outro</a>';
+const aviso = '<span class="a-aviso" role="status"></span>';
+const copiaBotao = (q, texto) => `<div class="leva a-acao"><button class="botao" type="button" data-copia="${q}">${texto}</button>${aviso}</div>`;
+const baixar = (q, texto, lado) => `<div class="leva a-acao"><a class="baixar" href="${ARQUIVOS[q].arquivo}" download data-baixa>${usa("desce")}${texto}</a><span class="ao-lado">${lado}${tam(q)}</span></div>`;
+function titulo(t, n, de, grande) {
+  let marcas = "";
+  for (let i = 1; i <= de; i++) marcas += `<i class="${i < n ? "feito" : i === n ? "aqui" : ""}"></i>`;
+  const passo = n ? `<span class="a-passo${grande ? " grande" : ""}"><span>Passo ${n} <span class="de">de ${de}</span></span><span class="a-trilha" aria-hidden="true">${marcas}</span></span><span class="so-leitor">. </span>` : "";
+  return `<h1 tabindex="-1" id="titulo">${passo}<span class="t ${grande ? "t-titulo" : "t-cartaz"}">${t}</span></h1>`;
+}
+const recado = q => `Abri ${ENDERECO}, mas ainda não dá para baixar no ${NOMES[q]}. Dá para me ajudar de outro jeito?`;
+const hoje = () => RECEBEM ? ` Hoje, o Corpdesk recebe ajuda em computador com ${RECEBEM}.` : "";
+
+/* ---------- Primeira tela: [texto, desenho] ---------- */
+function semArquivo(q) {
+  if (q === "android") return [titulo("O app para Android ainda não está disponível") + frase("Ele é de quem ajuda. <b>Vai receber ajuda?</b> Abra " + ENDERECO + " no computador.") + golpe() + outro, celular()];
+  return [titulo(`No ${NOMES[q]}, ainda não dá para baixar`) + frase("Avise quem está ajudando você." + hoje()) + `<p class="a-recado">${recado(q)}</p>` + copiaBotao("recado", "Copiar este recado") + golpe() + outro, janela()];
+}
+const semVersao = nome => [titulo("Não existe Corpdesk para " + nome) + frase(`Para receber ajuda, abra este endereço num computador${RECEBEM ? " com " + RECEBEM : ""}: <b>${ENDERECO}</b>`) + copiaBotao("endereco", "Enviar este endereço") + golpe() + outro, janela()];
+const INICIO = {
+  windows: () => ligado("windows") ? [titulo(TITULO, 1, total("windows")) + frase(FRASE) + baixar("windows", "Baixar para Windows", "Windows 10 ou 11") + golpe() + outro, janela()] : semArquivo("windows"),
+  "windows-antigo": () => [titulo("O Corpdesk é para Windows 10 ou 11") + frase("Este Windows parece mais antigo. Avise quem está ajudando você.") + golpe() + outro, janela()],
+  ubuntu: () => ligado("ubuntu") ? [titulo(TITULO, 1, total("ubuntu")) + frase(FRASE) + baixar("ubuntu", "Baixar para Ubuntu", "Ubuntu") +
+    '<p class="a-ajuste"><b>O Ubuntu pede um ajuste:</b> entrar pelo <b>Xorg</b>. Sem isso, quem ajuda não vê a sua tela. O passo 2 mostra como.</p>' + golpe() + '<div class="a-pe a-junto"><a class="liga" href="#passo-3" data-passo="3">Já baixei e fiz o ajuste</a>' + outro.replace(" a-liga", "") + "</div>", janela()] : semArquivo("ubuntu"),
+  android: () => ligado("android") ? [titulo("Ajude alguém pelo celular") + frase("Este app é de quem ajuda: controla um computador, e não deixa controlar este celular. Você precisa de um convite.") + baixar("android", "Baixar o app", "App de quem ajuda") + `<p class="a-golpe"><b>Vai receber ajuda?</b> Abra ${ENDERECO} no computador.</p>` + golpe() + outro, celular()] : semArquivo("android"),
+  tv: () => [titulo("Na TV box, o Corpdesk vem pelo Corpbox") + frase("Não há nada para baixar aqui.") + golpe() + outro],
+  mac: () => semVersao("Mac"),
+  iphone: () => semVersao("iPhone e iPad"),
+  outro: () => {
+    const linha = (s, nome, diz) => `<li><span><b>${nome}</b>${ARQUIVOS[s] && !ligado(s) ? '<span class="selo-breve">em breve</span>' : diz}</span><a href="?sistema=${s}" data-sistema="${s}">É este<span class="so-leitor">: ${nome}</span></a></li>`;
+    return [titulo("Qual é o seu aparelho?") + golpe() + '<ul class="sistemas a-acao">' + linha("windows", "Windows 10 ou 11", "Para receber ajuda") + linha("ubuntu", "Ubuntu", "Para receber ajuda") + linha("android", "Celular Android", "Para quem vai ajudar") + linha("tv", "TV box", "Vem pelo Corpbox") + linha("mac", "Mac", "Não existe") + linha("iphone", "iPhone ou iPad", "Não existe") + "</ul>", janela()];
+  },
+};
+
+/* ---------- Tela de um passo ---------- */
+function telaPasso(s, n) {
+  const p = PASSOS[s][n - 1];
+  let h = titulo(p.t, p.semNumero ? 0 : n, total(s), !p.semNumero) + `<div class="a-texto texto">${p.x}</div>`;
+  if (p.esquerda) h += `<div class="palco a-cliques">${p.d()}</div>`;
+  if (p.b) h += `<div class="leva a-acao">${p.b}</div>`;
+  if (p.abre) h += `<details class="a-abre"><summary class="liga">${p.abre[0]}</summary><div class="a-texto texto">${p.abre[1].x}</div><div class="palco a-cliques">${p.abre[1].d()}</div></details>`;
+  if (p.duvida) h += '<p class="a-pare"><b>Na dúvida, pare</b> e ligue para quem vai ajudar.</p>';
+  h += golpeCurto() + `<div class="a-pe"><button class="liga" type="button" data-volta>Voltar</button><a class="liga" href="${ARQUIVOS[s].arquivo}" download>Baixar de novo</a><button class="liga" type="button" data-inteira aria-expanded="false" aria-controls="resto">Ver a página inteira</button></div>`;
+  return [h, p.d && !p.esquerda ? p.d() : ""];
+}
+
+/* ---------- Todos os passos, para quem ajuda ---------- */
+const comPassos = ["windows", "ubuntu"].filter(ligado);
+let naLista = comPassos[0];
+function listaPassos() {
+  const escolha = comPassos.length > 1 ? '<div class="a-escolha" role="group" aria-label="Sistema da pessoa">' + comPassos.map(q => `<button type="button" class="botao contorno" data-lista="${q}" aria-pressed="${q === naLista}">${NOMES[q]}</button>`).join("") + "</div>"
+    : `<p class="a-so-um">Hoje, os passos são os do ${NOMES[naLista]}. No ${naLista === "ubuntu" ? "Windows" : "Ubuntu"}, ainda não dá para baixar.</p>`;
+  $("todos").innerHTML = escolha + '<ol class="a-lista-passos">' + PASSOS[naLista].map((p, i) => {
+    const q = p.abre ? p.abre[1] : p;
+    return `<li><div><h3 class="t-nome"><span class="num">Passo ${i + 1}.</span> ${q.t}</h3><div class="a-texto texto">${q.x}</div>${q.esquerda ? `<div class="palco a-cliques">${q.d()}</div>` : ""}</div>${q.d && !q.esquerda ? palco(q.d()) : ""}</li>`;
+  }).join("") + "</ol>";
+}
+
+/* ---------- Onde a pessoa está: ?sistema= e #passo-N. Sem cookie ---------- */
+let sis, passo;
+function ler() {
+  sis = aparelho();
+  const m = /^#passo-(\d)$/.exec(location.hash);
+  passo = Math.min(Math.max(m ? +m[1] : 1, 1), total(sis));
+}
+function mostra(foco) {
+  const [texto, desenho] = passo > 1 ? telaPasso(sis, passo) : INICIO[sis]();
+  $("dobra").innerHTML = `<section class="miolo a-dobra${desenho ? "" : " a-so"}"><div class="a-lado">${texto}</div>${desenho ? palco(desenho) : ""}</section>`;
+  $("resto").hidden = passo > 1;
+  document.title = passo > 1 && sis !== "android" ? `Passo ${passo} de ${total(sis)}: Corpdesk` : "Corpdesk: receba ajuda de longe, de quem você permitir";
+  if (foco) { window.scrollTo(0, 0); $("titulo").focus({ preventScroll: true }); }
+}
+function endereco(s, n) {
+  const q = new URLSearchParams(location.search);
+  if (s) q.set("sistema", s);
+  const t = q.toString();
+  return location.pathname + (t ? "?" + t : "") + (n > 1 ? "#passo-" + n : "");
+}
+// O estado guarda de que passo se veio: assim o Voltar da página e o do navegador fazem a mesma coisa.
+function vai(n, s) {
+  history.pushState({ de: s ? 0 : passo }, "", endereco(s, n));
+  ler(); mostra(true);
+}
+function volta() {
+  const e = history.state;
+  if (e && e.de && e.de < passo) { history.back(); return; }
+  history.replaceState(e, "", endereco("", passo - 1));
+  ler(); mostra(true);
+}
+window.addEventListener("popstate", () => { ler(); mostra(true); });
+
+/* ---------- Copiar e enviar ---------- */
+function copiar(texto, certo, errado) {
+  const velho = () => {
+    const a = document.createElement("textarea");
+    a.value = texto; a.readOnly = true; a.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.appendChild(a); a.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { /* sem cópia: a página diz de onde copiar */ }
+    a.remove(); (ok ? certo : errado)();
   };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(certo, velho); else velho();
+}
+function aoCopiar(b) {
+  const q = b.dataset.copia, diz = b.parentNode.querySelector(".a-aviso"), url = "https://" + ENDERECO + "/";
+  const T = { linha: [LINHA, "Linha copiada"], recado: [recado(sis), "Recado copiado"], endereco: [url, "Endereço copiado"] }[q];
+  const copia = () => copiar(T[0], () => { b.textContent = T[1]; if (diz) diz.textContent = "Agora cole na conversa."; }, () => {
+    if (diz) diz.textContent = q === "recado" ? "Não consegui copiar. Selecione o recado acima." : "Copie daqui: " + url;
+    else b.textContent = "Selecione a linha acima e copie";
+  });
+  if (q === "endereco" && navigator.share && navigator.maxTouchPoints > 0) {
+    navigator.share({ title: "Corpdesk", text: "Abra no seu computador para eu ajudar você:", url }).catch(e => { if (e.name !== "AbortError") copia(); });
+  } else copia();
+}
 
-  const BREVE = {
-    windows: "Para Windows 10 ou 11. Ainda não está disponível para baixar.",
-    ubuntu: "Para Ubuntu. Ainda não está disponível para baixar.",
-    android: "App de quem vai <b>ajudar</b>. Não deixa controlar este celular. Ainda não está disponível para baixar.",
-  };
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("a,button");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  const d = a.dataset;
+  if ("baixa" in d) setTimeout(() => vai(2), 0);                 // o link segue e baixa; a página só avança
+  else if ("segue" in d) vai(passo + 1);
+  else if ("volta" in d) volta();
+  else if (d.passo) { ev.preventDefault(); vai(+d.passo); }
+  else if (d.sistema) { ev.preventDefault(); vai(1, d.sistema); }
+  else if (d.copia) aoCopiar(a);
+  else if ("inteira" in d) {
+    const abre = $("resto").hidden;
+    $("resto").hidden = !abre; a.setAttribute("aria-expanded", abre); a.textContent = abre ? "Ver só este passo" : "Ver a página inteira";
+    if (abre) $("resto").scrollIntoView();
+  } else if ("todos" in d) {
+    const abre = $("todos").hidden;
+    if (abre) listaPassos();
+    $("todos").hidden = !abre; a.setAttribute("aria-expanded", abre); a.textContent = abre ? "Fechar os passos" : "Ver todos os passos que a pessoa vê";
+  } else if (d.lista) { naLista = d.lista; listaPassos(); document.querySelector(`[data-lista="${naLista}"]`).focus(); }
+});
 
-  function tam(q) { return ARQUIVOS[q].tamanho ? ", cerca de " + ARQUIVOS[q].tamanho : ""; }
-  function botao(q, curto) {
-    const a = ARQUIVOS[q];
-    const rotulo = curto ? NOMES[q] : BOTAO[q];
-    if (!a || !a.ligado) return '<span class="botao breve" aria-disabled="true">' + NOMES[q] + ": em breve</span>";
-    return '<a class="botao" href="' + a.arquivo + '" download>' + rotulo + "</a>";
-  }
-  function linha(q, extra) {
-    const a = ARQUIVOS[q];
-    const leg = a && a.ligado ? LEGENDA[q].replace("{tam}", tam(q)) : BREVE[q];
-    return '<div class="linha">' + botao(q) + '<span class="legenda">' + leg + (extra || "") + "</span></div>";
-  }
-  function computador() {
-    return '<div class="linha"><span class="legenda">Abra este endereço num computador com <b>Windows</b> ou <b>Ubuntu</b>:</span></div>' +
-      '<div class="linha"><span class="endereco">' + ENDERECO + '</span><button class="botao segundo" type="button" data-enviar>Copiar o endereço</button></div>';
-  }
-
-  const TELAS = {
-    windows: () => linha("windows"),
-    "windows-antigo": () => '<div class="linha"><span class="legenda"><span class="titulo">Este Windows parece antigo.</span>O Corpdesk funciona no Windows 10 ou 11.</span></div>' + linha("windows"),
-    ubuntu: () => linha("ubuntu"),
-    android: () => linha("android") + '<div class="linha"><span class="legenda">Quer <b>receber</b> ajuda? Abra <b>' + ENDERECO + "</b> num computador com Windows ou Ubuntu.</span></div>",
-    mac: () => '<div class="linha"><span class="legenda"><span class="titulo">Ainda não existe Corpdesk para Mac.</span></span></div>' + computador(),
-    iphone: () => '<div class="linha"><span class="legenda"><span class="titulo">Ainda não existe Corpdesk para iPhone e iPad.</span></span></div>' + computador(),
-    tv: () => '<div class="linha"><span class="legenda"><span class="titulo">Esta TV box não baixa por aqui.</span></span></div>',
-    outro: () => '<div class="linha"><span class="legenda"><span class="titulo">Escolha o sistema do aparelho:</span></span></div>' +
-      linha("windows") + linha("ubuntu") + linha("android"),
-  };
-
-  const qual = aparelho();
-  document.documentElement.dataset.aparelho = qual;
-  document.getElementById("baixar").innerHTML = TELAS[qual]();
-  if (qual === "ubuntu") {
-    document.getElementById("so-ubuntu").hidden = false;
-    document.getElementById("so-windows").hidden = true;
-    document.getElementById("passo-azul").hidden = true;
-    document.getElementById("d-arquivo").textContent = "corpdesk.deb";
-  }
-  if (qual === "android") document.getElementById("sub").textContent = "Quem recebe ajuda instala no computador e passa um número. Quem ajuda pode usar o app no celular Android.";
-  if (qual === "tv") {
-    document.getElementById("uso").hidden = true;
-    document.getElementById("sub").textContent = "A TV box recebe o Corpdesk pelo Corpbox.";
-  }
-
-  // Lista completa, sempre disponível em "Outros sistemas"
-  const lista = [
-    ["Windows 10 ou 11", "Para receber ajuda" + tam("windows") + ".", "windows"],
-    ["Ubuntu", "Para receber ajuda. Arquivo .deb.", "ubuntu"],
-    ["Android", "App de quem ajuda" + tam("android") + ". Não deixa controlar o celular.", "android"],
-    ["Mac", "Ainda não existe.", null],
-    ["iPhone e iPad", "Ainda não existe.", null],
-    ["TV box", "Recebe o Corpdesk pelo Corpbox.", null],
-  ];
-  document.getElementById("lista").innerHTML = lista.map(function (i) {
-    let acao = '<span class="sem">sem download</span>';
-    if (i[2]) acao = ARQUIVOS[i[2]].ligado ? '<a href="' + ARQUIVOS[i[2]].arquivo + '" download>Baixar</a>' : '<span class="sem">em breve</span>';
-    return "<li><span><b>" + i[0] + "</b>" + i[1] + "</span>" + acao + "</li>";
-  }).join("");
-
-  // Enviar / copiar o endereço
-  const aviso = document.getElementById("copiado");
-  function enviar(ev) {
-    const url = "https://" + ENDERECO + "/";
-    const alvo = ev.currentTarget;
-    if (navigator.share && alvo.id === "enviar") {
-      navigator.share({ title: "Corpdesk", text: "Para eu te ajudar de longe, baixe o Corpdesk:", url: url }).catch(function () {});
-      return;
-    }
-    const feito = function () { alvo.textContent = "Endereço copiado"; if (alvo.id === "enviar") aviso.textContent = ""; };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(feito, function () { aviso.textContent = url; });
-    else aviso.textContent = url;
-  }
-  document.querySelectorAll("#enviar,[data-enviar]").forEach(function (b) { b.addEventListener("click", enviar); });
+if (!comPassos.length) document.querySelector("[data-todos]").hidden = true;
+ler(); mostra(false);
 })();
 </script>
 </body>
