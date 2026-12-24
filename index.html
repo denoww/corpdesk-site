@@ -199,7 +199,7 @@ h1{font-size:34px;line-height:38px;margin:26px 0 12px}
 <section aria-labelledby="t-uso" id="uso">
 <h2 id="t-uso">Como se usa</h2>
 <ol class="passos">
-<li><div><h3>Abra o arquivo baixado</h3><p>Ele fica na pasta <b>Downloads</b>.<span id="so-windows"> No Windows, o nome é <b>corpdesk.exe</b>.</span></p><p class="so" id="so-ubuntu" hidden>No Ubuntu, o arquivo é <b>corpdesk.deb</b>.</p></div>
+<li><div><h3>Abra o arquivo baixado</h3><p>Ele fica na pasta <b>Downloads</b>.<span id="so-windows"> No Windows, o nome é <b>corpdesk.exe</b>.</span></p><p class="so" id="so-ubuntu" hidden>No Ubuntu, abra o <b>Terminal</b>, cole esta linha e aperte Enter. Ele pede a senha do seu computador.<br><code style="display:block;margin-top:8px;overflow-wrap:anywhere;user-select:all">cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></p></div>
 <figure class="des" aria-hidden="true"><div class="d-baixados"><span class="arq"><svg><use href="#icone"/></svg></span><span><b id="d-arquivo">corpdesk.exe</b><span class="rot">Downloads</span></span></div></figure></li>
 
 <li id="passo-azul"><div><h3>Se o Windows mostrar uma tela azul</h3><p>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Depois, clique em <b>Sim</b>.</p><p class="so">Só faça isso se foi você que pediu ajuda.</p></div>
@@ -233,8 +233,8 @@ h1{font-size:34px;line-height:38px;margin:26px 0 12px}
 // Arquivos para baixar: uma linha por arquivo. ligado: false = o botão aparece como "em breve", sem link.
 const ARQUIVOS = {
   windows: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
-  ubuntu:  { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "" },
-  android: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
+  ubuntu:  { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "4 MB" },
+  android: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
 };
 const ENDERECO = "corpdesk.corpfy.com";
 
