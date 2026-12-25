@@ -102,7 +102,7 @@ a:hover{color:var(--acao-sobre);text-decoration-thickness:2px}
 [tabindex="-1"]:focus{outline:0}                                             /* título que recebe o foco por script */
 
 /* Alto e rodapé. No alto vai marca/nome-claro.svg em linha, 32 de altura, sem menu */
-.alto{display:flex;align-items:center;min-height:64px}
+.alto{display:flex;align-items:center;min-height:64px}.alto a{display:flex;align-items:center;min-height:44px}
 .alto svg{height:28px;width:auto}
 .rodape{border-top:1px solid var(--fio);margin-top:var(--entre);padding-block:var(--e5);color:var(--fraca);font:400 var(--miudo) var(--letra)}
 .rodape .miolo{display:flex;flex-wrap:wrap;gap:0 var(--e5);align-items:center}
@@ -379,10 +379,7 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 <p class="t-frase a-texto">Baixe, passe um número a quem vai ajudar e clique em Permitir. Você encerra quando quiser.</p>
 <div class="golpe curto a-golpe"><svg aria-hidden="true"><use href="#cuidado"/></svg><p><b>Alguém ligou sem você pedir e mandou instalar? Não instale: pode ser golpe.</b> Desligue e ligue você para quem você conhece. Nunca passe senha de banco.</p></div>
 <ul class="sistemas a-acao">
-<li><span><b>Windows 10 ou 11</b>Para receber ajuda</span><span class="selo-breve">em breve</span></li>
-<!-- Com o Windows ligado, no lugar da linha de cima:
 <li><span><b>Windows 10 ou 11</b>Para receber ajuda, 12 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe" download>Baixar</a></li>
--->
 <li><span><b>Ubuntu 22.04 ou mais novo</b>Para receber ajuda, 4 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb" download>Baixar</a></li>
 <li><span><b>Celular Android</b>App de quem ajuda, 6 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk" download>Baixar</a></li>
 </ul>
@@ -428,11 +425,9 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 
 <script>
 // Arquivos para baixar: uma linha por arquivo. ligado: false = o sistema aparece como "em breve", sem link.
-// LIGAR O WINDOWS: trocar "ligado: false" por "ligado: true" muda o botão, os passos, a lista de sistemas e os textos de Mac, iPhone e Ubuntu.
-// Só uma coisa fica de fora, porque quem está sem JavaScript não lê esta tabela: no <noscript> do alto, trocar a linha do Windows pela
-// que está no comentário logo abaixo dela.
+// Desligou um sistema? Tire também a linha dele do <noscript> do alto: quem está sem JavaScript não lê esta tabela.
 const ARQUIVOS = {
-  windows: { ligado: false, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
+  windows: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
   ubuntu:  { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "4 MB" },
   android: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
 };
@@ -475,13 +470,13 @@ const pedido = () => `<div class="pedido"><p class="quem">Maria</p><p>quer ver e
 function edge() {
   const clique = (n, diz, des) => `<li><p class="diz"><span class="clique" aria-hidden="true">${n}</span><span>${diz}</span></p><div class="alheia" aria-hidden="true">${des}</div></li>`;
   return '<ol class="a-tira">' +
-    clique(1, "Passe o mouse sobre o aviso e clique em “…”", `<div class="a-lin a-sobre"><span class="cresce"><b>corpdesk.exe</b><br>não é baixado com frequência</span><span class="a-alvo aqui">${usa("pontos")}</span>${usa("mouse")}</div>`) +
+    clique(1, "Passe o mouse sobre o aviso e clique em “…”", `<div class="a-lin a-sobre"><span class="cresce"><b>corpdesk.exe</b><br>normalmente não é baixado</span><span class="a-alvo aqui">${usa("pontos")}</span>${usa("mouse")}</div>`) +
     clique(2, "Clique em “Manter”", '<div class="a-menu"><span class="a-alvo fraco">Excluir</span><span class="a-alvo aqui">Manter</span></div>') +
     clique(3, "Clique na seta ao lado de “Excluir”", `<div class="a-partido"><span class="a-alvo fraco">Excluir</span><span class="a-alvo aqui">${usa("abaixo")}</span></div>`) +
     clique(4, "Clique em “Manter mesmo assim”", '<div class="a-menu"><span class="a-alvo aqui">Manter mesmo assim</span></div>') + "</ol>";
 }
-const windows = () => `<div class="a-cena"><p class="legenda">A pergunta do Windows</p><div class="alheia"><p class="tt">Você permite este programa?</p><p>corpdesk.exe<br>Fornecedor: desconhecido</p><div class="bts"><span class="a-alvo aqui">Sim</span><span class="a-alvo fraco">Não</span></div></div></div>
-<div class="a-cena"><p class="legenda">A tela azul, se aparecer</p><div class="alheia"><p class="tt">O Windows protegeu o computador</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Mais informações</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Executar assim mesmo</span><span class="clique">2</span></span></div></div></div>`;
+const windows = () => `<div class="a-cena"><p class="legenda">Primeiro, a tela azul</p><div class="alheia"><p class="tt">O Windows protegeu o computador</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Mais informações</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Executar assim mesmo</span><span class="clique">2</span></span></div></div></div>
+<div class="a-cena"><p class="legenda">Depois, a pergunta do Windows</p><div class="alheia"><p class="tt">Deseja permitir que este aplicativo faça alterações?</p><p>corpdesk.exe<br>Fornecedor: desconhecido</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Sim</span><span class="clique">3</span></span><span class="a-alvo fraco">Não</span></div></div></div>`;
 const compartilhar = () => `<div class="a-cena"><p class="legenda">A pergunta do Ubuntu</p><div class="alheia"><p class="tt">Compartilhar a tela</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Permitir interação remota</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Compartilhar</span><span class="clique">2</span></span></div></div></div>`;
 const instalar = () => `<div class="a-cena"><p class="legenda">Ao clicar no arquivo</p><div class="alheia"><p>Abrir com</p><div class="bts"><span class="a-alvo aqui">Centro de Aplicativos</span><span class="a-lin"><span class="a-alvo aqui">Abrir</span><span class="clique">2</span></span></div></div></div>
 <div class="a-cena"><p class="legenda">Na loja do Ubuntu</p><div class="alheia"><p class="tt">corpdesk</p><p>Potencialmente inseguro</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Instalar</span><span class="clique">3</span></span></div></div></div>
@@ -494,7 +489,7 @@ const segue = (texto, contorno) => `<button class="botao${contorno ? " contorno"
 const PASSO_BAIXAR = { t: "Abra " + ENDERECO + " e clique em Baixar", x: "<p>A página reconhece o computador.</p>" };
 const PASSO_NUMERO = { t: "Passe o número a quem vai ajudar", x: "<p>São 9 dígitos, na janela do Corpdesk. Leia para a pessoa, no telefone.</p><p>Se passar também a <b>senha</b>, ela entra direto, sem perguntar. Vale uma vez.</p>", d: () => janela(true), b: segue("Já passei o número") };
 const PASSO_PERMITIR = { t: "É quem você chamou? Clique em Permitir", x: '<p>O pedido mostra o nome da pessoa. <b>Não conhece o nome? Clique em Recusar.</b></p><p>Para parar, clique em <b>Encerrar</b>, na faixa do alto da tela.</p><p class="t-miudo fraca">Se a conexão cair, ela pode voltar sem novo pedido por 10 minutos, a menos que você encerre.</p>', d: pedido };
-const EDGE_TEXTO = "<p>Ele pode dizer que o arquivo não é baixado com frequência. Se foi você que pediu ajuda, siga esta ordem:</p>";
+const EDGE_TEXTO = "<p>Ele pode dizer que o arquivo normalmente não é baixado. Se foi você que pediu ajuda, siga esta ordem:</p>";
 const PASSO_EDGE = { t: "O Edge segurou o arquivo?", x: EDGE_TEXTO, d: edge, esquerda: true, b: segue("Já fiz, continuar") + segue("Não apareceu nada disso", true) };
 const PASSOS = {
   ubuntu: [PASSO_BAIXAR,
@@ -503,7 +498,7 @@ const PASSOS = {
     { t: "Mostre a tela a quem vai ajudar", x: '<p>O Ubuntu pergunta se você quer compartilhar a tela. Pergunta também quando a pessoa entra com a senha.</p><ol class="a-ordem"><li>Ligue <b>Permitir interação remota</b>. Sem isso, a pessoa vê, mas não mexe.</li><li>Clique em <b>Compartilhar</b>.</li></ol><p>Para parar, clique em <b>Encerrar</b>, na faixa do alto da tela.</p><p class="t-miudo fraca">Ele não perguntou? Alguns computadores não perguntam, e a pessoa já está vendo.</p>', d: compartilhar }],
   windows: [PASSO_BAIXAR,
     noEdge ? PASSO_EDGE : { t: "O arquivo baixou?", x: "<p>O nome dele é <b>corpdesk.exe</b>. Espere terminar de baixar.</p>", b: segue("Baixou, continuar"), abre: ["Estou no Edge, e ele segurou o arquivo", PASSO_EDGE] },
-    { t: "Abra o arquivo corpdesk.exe", x: "<p>Ele fica na pasta <b>Downloads</b>. O Windows pergunta se você permite, e o fornecedor aparece como desconhecido. Se foi você que pediu ajuda, clique em <b>Sim</b>.</p><p><b>Veio uma tela azul antes?</b> Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>", d: windows, b: segue("O número apareceu"), duvida: true },
+    { t: "Abra o arquivo corpdesk.exe", x: '<p>Ele fica na pasta <b>Downloads</b>. O Windows ainda não conhece o Corpdesk e avisa. Se foi você que pediu ajuda:</p><ol class="a-ordem"><li>Na tela azul, clique em <b>Mais informações</b>.</li><li>Clique em <b>Executar assim mesmo</b>.</li><li>O Windows pergunta se você permite, com fornecedor desconhecido. Clique em <b>Sim</b>.</li></ol><p><b>O antivírus disse que é vírus, ou o programa sumiu?</b> Não desligue o antivírus. Pare e avise quem está ajudando você.</p>', d: windows, b: segue("O número apareceu"), duvida: true },
     PASSO_NUMERO, PASSO_PERMITIR],
   android: [PASSO_BAIXAR,
     { t: "Abra o arquivo baixado", x: "<p>No app, digite o número da pessoa e toque em <b>Pedir para entrar</b>.</p><p>Na primeira vez, o app pede o <b>convite</b> de quem cuida do Corpdesk.</p>", d: () => celular(true), semNumero: true }],
@@ -555,11 +550,11 @@ const INICIO = {
 function telaPasso(s, n) {
   const p = PASSOS[s][n - 1];
   let h = titulo(p.t, p.semNumero ? 0 : n, total(s), !p.semNumero) + `<div class="a-texto texto">${p.x}</div>`;
-  if (p.esquerda) h += `<div class="palco a-cliques">${p.d()}</div>`;
+  if (p.esquerda) h += golpeCurto() + `<div class="palco a-cliques">${p.d()}</div>`;
   if (p.b) h += `<div class="leva a-acao">${p.b}</div>`;
   if (p.abre) h += `<details class="a-abre"><summary class="liga">${p.abre[0]}</summary><div class="a-texto texto">${p.abre[1].x}</div><div class="palco a-cliques">${p.abre[1].d()}</div></details>`;
   if (p.duvida) h += '<p class="a-pare"><b>Na dúvida, pare</b> e ligue para quem vai ajudar.</p>';
-  h += golpeCurto() + `<div class="a-pe"><button class="liga" type="button" data-volta>Voltar</button><a class="liga" href="${ARQUIVOS[s].arquivo}" download>Baixar de novo</a><button class="liga" type="button" data-inteira aria-expanded="false" aria-controls="resto">Ver a página inteira</button></div>`;
+  h += (p.esquerda ? "" : golpeCurto()) + `<div class="a-pe"><button class="liga" type="button" data-volta>Voltar</button><a class="liga" href="${ARQUIVOS[s].arquivo}" download>Baixar de novo</a><button class="liga" type="button" data-inteira aria-expanded="false" aria-controls="resto">Ver a página inteira</button></div>`;
   return [h, p.d && !p.esquerda ? p.d() : ""];
 }
 
