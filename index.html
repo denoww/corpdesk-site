@@ -314,6 +314,9 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .a-sobre{position:relative;background:var(--quieto-sobre);border-radius:6px;margin:-4px;padding:10px}
 .a-sobre>svg{position:absolute;right:12px;bottom:-12px;width:26px;height:26px}
 
+/* As fotos do Mac: recortadas da tela de um Mac de prova, no tamanho em que aparecem nele */
+.a-foto{display:block;max-width:100%;height:auto;border-radius:10px;box-shadow:var(--sombra-janela)}
+
 /* As perguntas do Windows e do Ubuntu, e o celular */
 .a-cena{width:100%;display:grid;gap:var(--e2);justify-items:center}
 .a-cena>.legenda{justify-self:stretch;max-width:440px;margin-inline:auto;width:100%;font:700 var(--miudo) var(--letra)}
@@ -385,6 +388,7 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 <ul class="sistemas a-acao">
 <li><span><b>Windows 10 ou 11</b>Para receber ajuda, 12 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe" download>Baixar</a></li>
 <li><span><b>Ubuntu 22.04 ou mais novo</b>Para receber ajuda, 4 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb" download>Baixar</a></li>
+<li><span><b>Mac com macOS 15</b>Para receber ajuda, 11 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk-mac.zip" download>Baixar</a></li>
 <li><span><b>Celular Android</b>App de quem ajuda, 6 MB</span><a href="https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk" download>Baixar</a></li>
 </ul>
 <h2 class="t-titulo a-secao">Os passos no Ubuntu</h2>
@@ -434,6 +438,7 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 const ARQUIVOS = {
   windows: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.exe", tamanho: "12 MB" },
   ubuntu:  { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.deb", tamanho: "4 MB" },
+  mac:     { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk-mac.zip", tamanho: "11 MB" },
   android: { ligado: true, arquivo: "https://github.com/denoww/corpdesk-site/releases/download/instaladores/corpdesk.apk", tamanho: "6 MB" },
 };
 const ENDERECO = "corpdesk.corpfy.com";
@@ -445,10 +450,10 @@ const ua = navigator.userAgent || "";
 const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
 const $ = id => document.getElementById(id);
 const usa = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-const NOMES = { windows: "Windows", ubuntu: "Ubuntu", android: "Android" };
+const NOMES = { windows: "Windows", ubuntu: "Ubuntu", mac: "Mac", android: "Android" };
 const ligado = q => !!(ARQUIVOS[q] && ARQUIVOS[q].ligado);
 const tam = q => ARQUIVOS[q].tamanho ? ", " + ARQUIVOS[q].tamanho : "";
-const RECEBEM = ["windows", "ubuntu"].filter(ligado).map(q => q === "ubuntu" ? "Ubuntu (22.04 ou mais novo)" : NOMES[q]).join(" ou ");   // onde já dá para receber ajuda
+const RECEBEM = ["windows", "ubuntu", "mac"].filter(ligado).map(q => ({ ubuntu: "Ubuntu (22.04 ou mais novo)", mac: "macOS 15" })[q] || NOMES[q]).join(", ").replace(/, ([^,]*)$/, " ou $1");   // onde já dá para receber ajuda
 
 // Qual aparelho? ?sistema=windows|ubuntu|android|mac|iphone|tv|outro força (serve para mandar o link certo).
 function aparelho() {
@@ -493,6 +498,10 @@ const compartilhar = () => `<div class="a-cena"><p class="legenda">A pergunta do
 const instalar = () => `<div class="a-cena"><p class="legenda">Ao clicar no arquivo</p><div class="alheia"><p>Abrir com</p><div class="bts"><span class="a-alvo aqui">Centro de Aplicativos</span><span class="a-lin"><span class="a-alvo aqui">Abrir</span><span class="clique">2</span></span></div></div></div>
 <div class="a-cena"><p class="legenda">Na loja do Ubuntu</p><div class="alheia"><p class="tt">corpdesk</p><p>Potencialmente inseguro</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Instalar</span><span class="clique">3</span></span></div></div></div>
 <div class="a-cena"><p class="legenda">No menu de aplicativos</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk<span class="clique">5</span></p></div></div>`;
+// Fotos do macOS 15 em português, de 27/12/2026, em mac/. Se o macOS mudar as palavras, troque a foto e o passo.
+const foto = (arquivo, l, a, legenda) => `<div class="a-cena"><p class="legenda">${legenda}</p><img class="a-foto" src="mac/${arquivo}.png" width="${l}" height="${a}" alt=""></div>`;
+const fimNoMac = () => `${faixaPequena("Primeiro, encerre", '<span class="clique">1</span>')}
+<div class="a-cena"><p class="legenda">Para abrir de novo, em Aplicativos</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk</p></div></div>`;
 const celular = tudo => `<div class="celular a-cel"><p class="marca">${usa("icone")}Corpdesk</p><p class="tt">Entrar num computador</p><p class="campo">Número</p><p class="campo">Senha (se tiver)</p>${tudo ? '<span class="botao parado">Pedir para entrar</span>' : ""}</div>`;
 function escapa(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -502,7 +511,7 @@ const PASSO_BAIXAR = { t: "Abra " + ENDERECO + " e clique em Baixar", x: "<p>A p
 const PASSO_NUMERO = { t: "Passe o número a quem vai ajudar", x: "<p>São 9 dígitos, na janela do Corpdesk. Leia para a pessoa, no telefone.</p><p>Se passar também a <b>senha</b>, ela entra direto, sem perguntar. Vale uma vez.</p>", d: () => janela(true), b: segue("Já passei o número") };
 const PASSO_PERMITIR = { t: "É quem você chamou? Clique em Permitir", x: '<p>O pedido mostra o nome da pessoa. <b>Não conhece o nome? Clique em Recusar.</b></p><p>Para parar, clique em <b>Encerrar</b>, na faixa escura, embaixo, no meio da tela. Ela encolhe depois de alguns segundos, mas o Encerrar continua ali.</p><p class="t-miudo fraca">Se a conexão cair, ela pode voltar sem novo pedido por 10 minutos, a menos que você encerre.</p>', d: pedido };
 const ACABOU = segue("A ajuda acabou");
-const passoFim = abrir => ({ t: "Acabou? Encerre e feche a janela", x: '<ol class="a-ordem"><li>Clique em <b>Encerrar</b>, na faixa embaixo. Ela não está mais lá? Pule esta parte.</li><li>Feche a janela do Corpdesk, no <b>X</b>.</li></ol><p>Com a janela fechada, ninguém entra.</p><p><b>Precisou de ajuda de novo?</b> ' + abrir + "</p>", d: fim });
+const passoFim = (abrir, fechar = "no <b>X</b>", d = fim) => ({ t: "Acabou? Encerre e feche a janela", x: '<ol class="a-ordem"><li>Clique em <b>Encerrar</b>, na faixa embaixo. Ela não está mais lá? Pule esta parte.</li><li>Feche a janela do Corpdesk, ' + fechar + '.</li></ol><p>Com a janela fechada, ninguém entra.</p><p><b>Precisou de ajuda de novo?</b> ' + abrir + "</p>", d });
 const EDGE_TEXTO = "<p>Se ele baixou direto, é só continuar. Se disse que o arquivo normalmente não é baixado, e foi você que pediu ajuda, siga esta ordem:</p>";
 const PASSO_EDGE = { t: "O Edge segurou o arquivo?", x: EDGE_TEXTO, d: edge, esquerda: true, b: segue("Não, baixou direto") + segue("Já fiz, continuar", true) };
 const PASSO_CHROME = { t: "O arquivo baixou?", x: "<p>O nome dele é <b>corpdesk.exe</b>. Espere terminar de baixar.</p><p>No <b>Chrome</b>, ele aparece no alto da janela, à direita, e some em alguns segundos. Para ver de novo, clique na <b>seta</b> que fica ali.</p><p><b>O Chrome segurou o arquivo?</b> Pare e leia o aviso para quem está ajudando você.</p>", d: chrome, b: segue("Baixou, continuar"), abre: ["Estou no Edge, e ele segurou o arquivo", PASSO_EDGE] };
@@ -517,6 +526,13 @@ const PASSOS = {
     { t: "Abra o arquivo corpdesk.exe", x: '<p>No <b>Chrome</b>, clique na seta, no alto, à direita, e em <b>corpdesk.exe</b>. No <b>Edge</b>, clique em <b>Abrir arquivo</b>, na lista de downloads. Não achou? Abra a pasta <b>Downloads</b>.</p><p>Só continue se foi você que pediu ajuda:</p><ol class="a-ordem"><li>Veio uma tela azul? Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li><li>O Windows pergunta se você permite, com fornecedor desconhecido. Clique em <b>Sim</b>.</li></ol>', d: windows, b: segue("O número apareceu"), duvida: '<p><b>O Windows pediu a senha de um administrador, e você não tem?</b> Clique em <b>Não</b>. O Corpdesk diz “Nada foi instalado”, mas o número aparece e funciona assim mesmo. Deixe a janela aberta.</p><p><b>O Windows 11 bloqueou, e não há botão para continuar?</b> Pode ser o Controle Inteligente de Aplicativos. Não desligue nada. Pare e avise quem está ajudando você.</p><p><b>O antivírus disse que é vírus, ou o programa sumiu?</b> Não desligue o antivírus. Pare e avise quem está ajudando você.</p>' },
     PASSO_NUMERO, { ...PASSO_PERMITIR, b: ACABOU },
     passoFim("Abra o menu Iniciar, digite <b>Corpdesk</b> e clique nele. Não está lá? Abra de novo o <b>corpdesk.exe</b>, na pasta Downloads.")],
+  mac: [PASSO_BAIXAR,
+    { t: "Abra o Corpdesk", x: '<ol class="a-ordem"><li>Abra a pasta <b>Downloads</b>.</li><li>Está lá só o <b>corpdesk-mac.zip</b>? Dê dois cliques nele, e aparece o <b>Corpdesk</b>.</li><li>Dê dois cliques no <b>Corpdesk</b>.</li></ol><p>O Mac avisa que ele não foi aberto, porque a Apple não o conhece. Clique em <b>OK</b>. <b>Não clique no botão azul</b>, “Mover para o Lixo”.</p>', d: () => foto("1-aviso", 288, 280, "O aviso do Mac: clique em OK"), b: segue("Cliquei em OK") },
+    { t: "Diga ao Mac que foi você que pediu", x: '<p>Só continue se foi você que pediu ajuda:</p><ol class="a-ordem"><li>Abra os <b>Ajustes do Sistema</b>, no menu da maçã, no alto, à esquerda.</li><li>Clique em <b>Privacidade e Segurança</b> e desça até <b>Segurança</b>.</li><li>Ao lado de “O app Corpdesk foi bloqueado”, clique em <b>Abrir Mesmo Assim</b>.</li><li>O Mac pergunta de novo. Clique em <b>Abrir Mesmo Assim</b>, o botão do meio.</li><li>Ponha a senha deste Mac e clique em <b>OK</b>.</li></ol><p>A senha do Mac é só para o Mac. Não a diga a ninguém, nem a quem está ajudando.</p>', d: () => foto("2-seguranca", 516, 168, "Em Privacidade e Segurança") + foto("3-confirma", 288, 328, "O Mac pergunta de novo") + foto("4-senha", 288, 350, "A senha, com o seu nome de usuário em cima"), b: segue("O Corpdesk abriu"), duvida: "<p><b>O Mac pediu a senha de um administrador, e você não tem?</b> Clique em <b>Cancelar</b> e avise quem está ajudando você.</p>" },
+    { t: "Clique em Instalar", x: "<p>O Corpdesk vai para <b>Aplicativos</b> e se abre de novo, sozinho.</p>", d: () => foto("5-instalar", 380, 458, "A janela do Corpdesk"), b: segue("Cliquei em Instalar") },
+    { t: "Ligue as duas chaves", x: '<p>Sem elas, o Mac não deixa ninguém ver a sua tela nem usar o mouse por você.</p><ol class="a-ordem"><li>No Corpdesk, clique em <b>Abrir Gravação de Tela</b>.</li><li>No aviso do Mac, clique em <b>Abrir Ajustes do Sistema</b>, e não em Negar.</li><li>Ligue a chave do <b>Corpdesk</b>. Se o Mac pedir, ponha a senha dele.</li><li>Volte ao Corpdesk, clique em <b>Abrir Acessibilidade</b> e faça o mesmo.</li></ol><p>O Corpdesk se abre de novo, sozinho. Se o Mac perguntar se ele pode acessar a tela e o áudio, clique em <b>Permitir</b>. O Corpdesk mostra a tela, e não usa o som.</p>', d: () => foto("6-chaves", 380, 458, "Comece por aqui") + foto("7-pedido", 461, 193, "O aviso do Mac") + foto("8-chave", 506, 42, "Nos Ajustes, a chave ainda desligada") + foto("9-permitir", 288, 298, "Por fim, se ele perguntar"), b: segue("O número apareceu") },
+    PASSO_NUMERO, { ...PASSO_PERMITIR, d: () => pedido().replace("este PC", "este Mac"), b: ACABOU },
+    passoFim("Abra a pasta <b>Aplicativos</b> e dê dois cliques no <b>Corpdesk</b>.", "no botão vermelho, no alto, à esquerda", fimNoMac)],
   android: [PASSO_BAIXAR,
     { t: "Abra o arquivo baixado", x: "<p>No app, digite o número da pessoa e toque em <b>Pedir para entrar</b>.</p><p>Na primeira vez, o app pede o <b>convite</b> de quem cuida do Corpdesk.</p>", d: () => celular(true), semNumero: true }],
 };
@@ -555,11 +571,11 @@ const INICIO = {
     golpe() + '<div class="a-pe a-junto"><a class="liga" href="#passo-2" data-passo="2">Já baixei</a>' + outro.replace(" a-liga", "") + "</div>", janela()] : semArquivo("ubuntu"),
   android: () => ligado("android") ? [titulo("Ajude alguém pelo celular") + frase("Este app é de quem ajuda: controla um computador, e não deixa controlar este celular. Você precisa de um convite.") + baixar("android", "Baixar o app", "App de quem ajuda") + `<p class="a-golpe"><b>Vai receber ajuda?</b> Abra ${ENDERECO} no computador.</p>` + golpe() + outro, celular()] : semArquivo("android"),
   tv: () => [titulo("Na TV box, o Corpdesk vem pelo Corpbox") + frase("Não há nada para baixar aqui.") + golpe() + outro],
-  mac: () => semVersao("Mac"),
+  mac: () => ligado("mac") ? [titulo(TITULO, 1, total("mac")) + frase(FRASE) + baixar("mac", "Baixar para Mac", "macOS 15") + `<p class="a-golpe t-miudo fraca">Só foi provado no macOS 15. Em outro, avise antes quem está ajudando você.</p>` + golpe() + outro, janela()] : semArquivo("mac"),
   iphone: () => semVersao("iPhone e iPad"),
   outro: () => {
     const linha = (s, nome, diz) => `<li><span><b>${nome}</b>${ARQUIVOS[s] && !ligado(s) ? '<span class="selo-breve">em breve</span>' : diz}</span><a href="?sistema=${s}" data-sistema="${s}">É este<span class="so-leitor">: ${nome}</span></a></li>`;
-    return [titulo("Qual é o seu aparelho?") + golpe() + '<ul class="sistemas a-acao">' + linha("windows", "Windows 10 ou 11", "Para receber ajuda") + linha("ubuntu", "Ubuntu 22.04 ou mais novo", "Para receber ajuda") + linha("android", "Celular Android", "Para quem vai ajudar") + linha("tv", "TV box", "Vem pelo Corpbox") + linha("mac", "Mac", "Não existe") + linha("iphone", "iPhone ou iPad", "Não existe") + "</ul>", janela()];
+    return [titulo("Qual é o seu aparelho?") + golpe() + '<ul class="sistemas a-acao">' + linha("windows", "Windows 10 ou 11", "Para receber ajuda") + linha("ubuntu", "Ubuntu 22.04 ou mais novo", "Para receber ajuda") + linha("mac", "Mac com macOS 15", "Para receber ajuda") + linha("android", "Celular Android", "Para quem vai ajudar") + linha("tv", "TV box", "Vem pelo Corpbox") + linha("iphone", "iPhone ou iPad", "Não existe") + "</ul>", janela()];
   },
 };
 
@@ -576,7 +592,7 @@ function telaPasso(s, n) {
 }
 
 /* ---------- Todos os passos, para quem ajuda ---------- */
-const comPassos = ["windows", "ubuntu"].filter(ligado);
+const comPassos = ["windows", "ubuntu", "mac"].filter(ligado);
 let naLista = comPassos[0];
 function listaPassos() {
   const escolha = comPassos.length > 1 ? '<div class="a-escolha" role="group" aria-label="Sistema da pessoa">' + comPassos.map(q => `<button type="button" class="botao contorno" data-lista="${q}" aria-pressed="${q === naLista}">${NOMES[q]}</button>`).join("") + "</div>"
