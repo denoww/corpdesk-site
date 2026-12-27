@@ -216,9 +216,9 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .pedido .cuidado{color:var(--fraca);margin-top:var(--e2)}
 .pedido .botoes{margin-top:20px}
 
-/* Faixa com Encerrar. Colada no alto da .tela, como no programa; nunca no alto da página */
+/* Faixa com Encerrar. Embaixo na .tela, no meio, como no programa; depois de uns segundos fica .pequena */
 .faixa{display:flex;align-items:center;gap:12px;width:100%;max-width:620px;min-height:56px;padding:6px 6px 6px 16px;background:var(--noite);color:var(--na-noite);
-  border-radius:0 0 8px 8px;font:400 16px/21px var(--letra);text-align:left}
+  border-radius:8px;font:400 16px/21px var(--letra);text-align:left}
 .faixa::before{content:"";flex:none;width:9px;height:9px;background:var(--luz);transform:rotate(45deg)}
 .faixa .quem{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .faixa .tempo{color:var(--na-noite-fraca)}
@@ -293,7 +293,6 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .a-que-frase{margin-bottom:var(--e5)}
 .a-link{display:inline-flex;align-items:center;min-height:44px}
 .a-pe{margin-top:var(--e4);display:flex;flex-wrap:wrap;gap:0 var(--e5)}
-.a-pare{margin-top:var(--e4)}
 
 /* Os quatro cliques do Edge: de cima para baixo e à esquerda, porque o aviso do Edge abre no alto, à direita */
 .a-cliques{margin-top:20px;width:100%;max-width:680px;padding:var(--e4)}
@@ -326,8 +325,11 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .a-cel .marca svg{width:22px;height:22px}
 .a-cel .tt{font:700 19px/24px var(--letra)}
 .a-cel .botao{width:100%;margin-top:12px;font-size:16px}
-.a-tela{padding:0;max-width:440px}.a-tela .faixa{font-size:15px;line-height:20px;gap:9px;padding-left:12px;border-radius:0}.a-tela .faixa .botao{padding-inline:12px}
-.a-tela .fundo{height:96px}
+.a-tela{padding:0 8px;gap:0;max-width:440px}.a-tela .faixa{font-size:15px;line-height:20px;gap:9px;padding-left:12px}.a-tela .faixa .botao{padding-inline:12px}
+.a-tela .faixa.pequena{width:auto;font-size:14px;line-height:18px}
+.a-tela .fundo{height:56px}
+.a-tela .tarefas{justify-self:stretch;height:16px;margin:4px -8px 0;background:var(--papel);opacity:.7}
+.a-fecha{display:flex;align-items:center;gap:10px;font-weight:700}.a-fecha .cresce{flex:1}.a-fecha svg{width:20px;height:20px}.a-fecha .a-alvo svg{width:14px;height:14px}
 
 /* Seções da página inteira */
 .a-secao{margin-top:var(--entre)}
@@ -341,7 +343,7 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 .a-respostas dt{font-weight:700}
 .a-respostas dd{max-width:58ch}
 .a-que{display:grid;gap:var(--e6)}
-.a-que .palco{padding-block:var(--e5)}
+.a-que .palco{padding-block:var(--e5)}.a-que .desenhos{width:100%;display:grid;gap:var(--e5)}
 @media (min-width:900px){
   .a-ajuda{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px}
   .a-que{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:64px;align-items:start}
@@ -364,6 +366,7 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 <symbol id="icone" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0A6C9C"/><path d="M4 6A2 2 0 0 1 8 6A2 2 0 0 1 4 6ZM3 14V13A4 4 0 0 1 7 9H9A1 1 0 0 0 10 8V6H13V9C13 11.5 12 12 12 14Z" fill="#fff"/><path d="M10 5V3.5A1.5 1.5 0 0 1 13 3.5V5Z" fill="#45E07F"/></symbol>
 <symbol id="desce" viewBox="0 0 22 22"><path d="M11 3v10M6.5 9 11 13.5 15.5 9M4 18.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="abaixo" viewBox="0 0 14 14"><path d="M2.5 4.5 7 9.5l4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="xis" viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="pontos" viewBox="0 0 14 14"><path d="M2 7h.01M7 7h.01M12 7h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
 <symbol id="mouse" viewBox="0 0 24 24"><path d="M6 2v17l4.3-4 2.7 6.5 3.2-1.4-2.7-6.3H20Z" fill="#fff" stroke="#10242d" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="cuidado" viewBox="0 0 32 32"><path d="M16 4 29.5 27.5h-27Z" fill="#ffc24a" stroke="#10242d" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.5 12h3l-.6 8h-1.8Zm1.5 9.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4Z" fill="#10242d"/></symbol>
@@ -389,7 +392,8 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 <li><div><p><b>Instale o Corpdesk.</b> No Firefox, clique em corpdesk.deb, na lista de downloads. Em “Abrir com”, escolha Centro de Aplicativos (no 22.04, Instalação de programa), clique em Abrir e depois em Instalar. O 24.04 avisa “Potencialmente inseguro” e pergunta se você tem certeza: se foi você que pediu ajuda, clique em Instalar de novo. Ponha a senha do computador e clique em Autenticar. Quando aparecer Instalado, procure Corpdesk no menu de aplicativos.</p><p class="a-golpe">Outro navegador, ou o arquivo não está na lista? Na pasta Downloads, clique nele com o botão direito e em Abrir com… Dois cliques abrem outro programa.</p><p class="a-golpe">Prefere o Terminal? Cole esta linha e aperte Enter:</p><div class="terminal a-golpe"><code>cd "$(xdg-user-dir DOWNLOAD)" &amp;&amp; sudo apt install ./corpdesk.deb</code></div></div></li>
 <li><p><b>Passe o número a quem vai ajudar.</b> São 9 dígitos, na janela do Corpdesk.</p></li>
 <li><p><b>É quem você chamou? Clique em Permitir.</b> Não conhece o nome? Clique em Recusar.</p></li>
-<li><p><b>Mostre a tela.</b> O Ubuntu pergunta se você quer compartilhar a tela. Ligue Permitir interação remota, para a pessoa poder mexer, e clique em Compartilhar. Para parar, clique em Encerrar, na faixa do alto da tela.</p></li>
+<li><p><b>Mostre a tela.</b> O Ubuntu pergunta se você quer compartilhar a tela. Ligue Permitir interação remota, para a pessoa poder mexer, e clique em Compartilhar. Para parar, clique em Encerrar, na faixa escura, embaixo, no meio da tela. Ela encolhe depois de alguns segundos, mas o Encerrar continua ali.</p></li>
+<li><p><b>Acabou? Encerre e feche a janela.</b> Com a janela do Corpdesk fechada, ninguém entra. Para abrir de novo, procure Corpdesk no menu de aplicativos.</p></li>
 </ol></div></div></noscript>
 </div>
 
@@ -409,8 +413,8 @@ summary.liga{list-style:none}summary.liga::-webkit-details-marker{display:none}
 
 <section class="miolo a-secao a-que" aria-labelledby="t-que"><div>
 <h2 class="t-titulo" id="t-que">O que é o Corpdesk</h2>
-<p class="texto a-que-frase">Um programa para receber ajuda no computador, de longe. Enquanto alguém está nele, esta faixa fica no alto da tela:</p>
-<div class="palco" aria-hidden="true"><div class="tela a-tela"><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="fundo"></div></div></div>
+<p class="texto a-que-frase">Um programa para receber ajuda no computador, de longe. Enquanto alguém está nele, esta faixa fica embaixo, no meio da tela. Depois de alguns segundos, ela encolhe:</p>
+<div class="palco" aria-hidden="true"><div class="desenhos"><div class="a-cena"><p class="legenda">Quando a pessoa entra</p><div class="tela a-tela"><div class="fundo"></div><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="tarefas"></div></div></div><div class="a-cena"><p class="legenda">Alguns segundos depois</p><div class="tela a-tela"><div class="fundo"></div><div class="faixa pequena"><span class="quem"><b>Maria</b><br><span class="tempo">controla · 1 min</span></span><span class="botao encerrar parado">Encerrar</span></div><div class="tarefas"></div></div></div></div></div>
 </div>
 <dl class="a-respostas">
 <div><dt>Quem faz</dt><dd>A corpfy, empresa brasileira.</dd></div>
@@ -466,7 +470,10 @@ const noEdge = /Edg\//.test(ua) || !/Windows/.test(ua);
 /* ---------- Desenhos ---------- */
 // Se o Edge ou o Windows mudarem as palavras, é aqui (edge, windows) e nos passos logo abaixo.
 const janela = tudo => `<div class="janela"><div class="barra">${usa("icone")}Corpdesk</div><div class="dentro"><div class="placa"><span class="etiqueta">exemplo</span><p class="diz">Passe a quem vai ajudar você:</p><p class="rotulo">Número</p><p class="numero">123 456 789</p></div><div class="senha"><p class="rotulo">Senha: com ela entra direto, uma vez</p><p class="valor">abcd 1234</p></div>${tudo ? '<div class="botoes"><span class="botao parado">Copiar os dois</span><span class="botao contorno parado">Outra senha</span></div>' : ""}<p class="estado"><span>Pronto. Sem a senha, eu pergunto a você.</span></p></div></div>`;
-const pedido = () => `<div class="pedido"><p class="quem">Maria</p><p>quer ver e controlar este computador.</p><p class="cuidado">Só permita se foi você que pediu ajuda agora.</p><div class="botoes iguais"><span class="botao parado">Permitir</span><span class="botao contorno parado">Recusar</span></div></div><div class="tela a-tela"><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="fundo"></div></div>`;
+// A faixa nasce larga e encolhe em 6 segundos. A mesma está escrita à mão em "O que é o Corpdesk".
+const faixaGrande = '<div class="a-cena"><p class="legenda">Quando a pessoa entra</p><div class="tela a-tela"><div class="fundo"></div><div class="faixa"><span class="quem"><b>Maria</b> está controlando este PC</span><span class="botao encerrar parado">Encerrar</span></div><div class="tarefas"></div></div></div>';
+const faixaPequena = (legenda, clique = "") => `<div class="a-cena"><p class="legenda">${legenda}</p><div class="tela a-tela"><div class="fundo"></div><div class="faixa pequena"><span class="quem"><b>Maria</b><br><span class="tempo">controla · 1 min</span></span><span class="botao encerrar parado">Encerrar</span>${clique}</div><div class="tarefas"></div></div></div>`;
+const pedido = () => `<div class="pedido"><p class="quem">Maria</p><p>quer ver e controlar este computador.</p><p class="cuidado">Só permita se foi você que pediu ajuda agora.</p><div class="botoes iguais"><span class="botao parado">Permitir</span><span class="botao contorno parado">Recusar</span></div></div>${faixaGrande}${faixaPequena("Alguns segundos depois")}`;
 function edge() {
   const clique = (n, diz, des) => `<li><p class="diz"><span class="clique" aria-hidden="true">${n}</span><span>${diz}</span></p><div class="alheia" aria-hidden="true">${des}</div></li>`;
   return '<ol class="a-tira">' +
@@ -477,6 +484,9 @@ function edge() {
 }
 const windows = () => `<div class="a-cena"><p class="legenda">A pergunta do Windows</p><div class="alheia"><p class="tt">Deseja permitir que este aplicativo faça alterações?</p><p>corpdesk.exe<br>Fornecedor: desconhecido</p><div class="bts"><span class="a-alvo aqui">Sim</span><span class="a-alvo fraco">Não</span></div></div></div>
 <div class="a-cena"><p class="legenda">Antes dela, se aparecer a tela azul</p><div class="alheia"><p class="tt">O Windows protegeu o computador</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Mais informações</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Executar assim mesmo</span><span class="clique">2</span></span></div></div></div>`;
+const fim = () => `${faixaPequena("Primeiro, encerre", '<span class="clique">1</span>')}
+<div class="a-cena"><p class="legenda">Depois, feche a janela</p><div class="alheia a-fecha">${usa("icone")}<span class="cresce">Corpdesk</span><span class="a-alvo aqui">${usa("xis")}</span><span class="clique">2</span></div></div>
+<div class="a-cena"><p class="legenda">Para abrir de novo</p><div class="alheia"><p class="a-programa">${usa("icone")}Corpdesk</p></div></div>`;
 const compartilhar = () => `<div class="a-cena"><p class="legenda">A pergunta do Ubuntu</p><div class="alheia"><p class="tt">Compartilhar a tela</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Permitir interação remota</span><span class="clique">1</span></span><span class="a-lin"><span class="a-alvo aqui">Compartilhar</span><span class="clique">2</span></span></div></div></div>`;
 const instalar = () => `<div class="a-cena"><p class="legenda">Ao clicar no arquivo</p><div class="alheia"><p>Abrir com</p><div class="bts"><span class="a-alvo aqui">Centro de Aplicativos</span><span class="a-lin"><span class="a-alvo aqui">Abrir</span><span class="clique">2</span></span></div></div></div>
 <div class="a-cena"><p class="legenda">Na loja do Ubuntu</p><div class="alheia"><p class="tt">corpdesk</p><p>Potencialmente inseguro</p><div class="bts"><span class="a-lin"><span class="a-alvo aqui">Instalar</span><span class="clique">3</span></span></div></div></div>
@@ -488,18 +498,22 @@ function escapa(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 const segue = (texto, contorno) => `<button class="botao${contorno ? " contorno" : ""}" type="button" data-segue>${texto}</button>`;
 const PASSO_BAIXAR = { t: "Abra " + ENDERECO + " e clique em Baixar", x: "<p>A página reconhece o computador.</p>" };
 const PASSO_NUMERO = { t: "Passe o número a quem vai ajudar", x: "<p>São 9 dígitos, na janela do Corpdesk. Leia para a pessoa, no telefone.</p><p>Se passar também a <b>senha</b>, ela entra direto, sem perguntar. Vale uma vez.</p>", d: () => janela(true), b: segue("Já passei o número") };
-const PASSO_PERMITIR = { t: "É quem você chamou? Clique em Permitir", x: '<p>O pedido mostra o nome da pessoa. <b>Não conhece o nome? Clique em Recusar.</b></p><p>Para parar, clique em <b>Encerrar</b>, na faixa do alto da tela.</p><p class="t-miudo fraca">Se a conexão cair, ela pode voltar sem novo pedido por 10 minutos, a menos que você encerre.</p>', d: pedido };
+const PASSO_PERMITIR = { t: "É quem você chamou? Clique em Permitir", x: '<p>O pedido mostra o nome da pessoa. <b>Não conhece o nome? Clique em Recusar.</b></p><p>Para parar, clique em <b>Encerrar</b>, na faixa escura, embaixo, no meio da tela. Ela encolhe depois de alguns segundos, mas o Encerrar continua ali.</p><p class="t-miudo fraca">Se a conexão cair, ela pode voltar sem novo pedido por 10 minutos, a menos que você encerre.</p>', d: pedido };
+const ACABOU = segue("A ajuda acabou");
+const passoFim = abrir => ({ t: "Acabou? Encerre e feche a janela", x: '<ol class="a-ordem"><li>Clique em <b>Encerrar</b>, na faixa embaixo. Ela não está mais lá? Pule esta parte.</li><li>Feche a janela do Corpdesk, no <b>X</b>.</li></ol><p>Com a janela fechada, ninguém entra.</p><p><b>Precisou de ajuda de novo?</b> ' + abrir + "</p>", d: fim });
 const EDGE_TEXTO = "<p>Se ele baixou direto, é só continuar. Se disse que o arquivo normalmente não é baixado, e foi você que pediu ajuda, siga esta ordem:</p>";
 const PASSO_EDGE = { t: "O Edge segurou o arquivo?", x: EDGE_TEXTO, d: edge, esquerda: true, b: segue("Não, baixou direto") + segue("Já fiz, continuar", true) };
 const PASSOS = {
   ubuntu: [PASSO_BAIXAR,
     { t: "Instale o Corpdesk", x: `<ol class="a-ordem"><li>No Firefox, clique em <b>corpdesk.deb</b>, na lista de downloads.</li><li>Em “Abrir com”, escolha <b>Centro de Aplicativos</b> (no 22.04, <b>Instalação de programa</b>) e clique em <b>Abrir</b>.</li><li>Clique em <b>Instalar</b>. O 24.04 avisa “Potencialmente inseguro” e pergunta se você tem certeza: se foi você que pediu ajuda, clique em <b>Instalar</b> de novo.</li><li>Ponha a senha do computador e clique em <b>Autenticar</b>.</li><li>Quando aparecer <b>Instalado</b>, abra o menu de aplicativos e procure <b>Corpdesk</b>.</li></ol><p><b>Outro navegador, ou o arquivo não está na lista?</b> Na pasta Downloads, clique nele com o <b>botão direito</b> e em <b>Abrir com…</b> Dois cliques abrem outro programa.</p><details><summary class="liga">Prefere o Terminal?</summary><div class="terminal"><code>${escapa(LINHA)}</code><button class="botao contorno" type="button" data-copia="linha">Copiar a linha</button></div><p class="a-golpe">Cole no Terminal, aperte Enter e ponha a senha do computador. Depois, procure Corpdesk no menu de aplicativos.</p></details>`, d: instalar, b: segue("O número apareceu") },
     PASSO_NUMERO, { ...PASSO_PERMITIR, b: segue("Cliquei em Permitir") },
-    { t: "Mostre a tela a quem vai ajudar", x: '<p>O Ubuntu pergunta se você quer compartilhar a tela. Pergunta também quando a pessoa entra com a senha.</p><ol class="a-ordem"><li>Ligue <b>Permitir interação remota</b>. Sem isso, a pessoa vê, mas não mexe.</li><li>Clique em <b>Compartilhar</b>.</li></ol><p>Para parar, clique em <b>Encerrar</b>, na faixa do alto da tela.</p><p class="t-miudo fraca">Ele não perguntou? Alguns computadores não perguntam, e a pessoa já está vendo.</p>', d: compartilhar }],
+    { t: "Mostre a tela a quem vai ajudar", x: '<p>O Ubuntu pergunta se você quer compartilhar a tela. Pergunta também quando a pessoa entra com a senha.</p><ol class="a-ordem"><li>Ligue <b>Permitir interação remota</b>. Sem isso, a pessoa vê, mas não mexe.</li><li>Clique em <b>Compartilhar</b>.</li></ol><p>Para parar, clique em <b>Encerrar</b>, na faixa escura, embaixo, no meio da tela. Ela encolhe depois de alguns segundos, mas o Encerrar continua ali.</p><p class="t-miudo fraca">Ele não perguntou? Alguns computadores não perguntam, e a pessoa já está vendo.</p>', d: compartilhar, b: ACABOU },
+    passoFim("Abra o menu de aplicativos e procure <b>Corpdesk</b>.")],
   windows: [PASSO_BAIXAR,
     noEdge ? PASSO_EDGE : { t: "O arquivo baixou?", x: "<p>O nome dele é <b>corpdesk.exe</b>. Espere terminar de baixar.</p>", b: segue("Baixou, continuar"), abre: ["Estou no Edge, e ele segurou o arquivo", PASSO_EDGE] },
-    { t: "Abra o arquivo corpdesk.exe", x: '<p>Clique em <b>Abrir arquivo</b>, na lista de downloads do Edge, ou abra a pasta <b>Downloads</b>. O Windows pergunta se você permite, com fornecedor desconhecido. Se foi você que pediu ajuda, clique em <b>Sim</b>.</p><p><b>Veio uma tela azul antes?</b> Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p><p><b>O antivírus disse que é vírus, ou o programa sumiu?</b> Não desligue o antivírus. Pare e avise quem está ajudando você.</p>', d: windows, b: segue("O número apareceu"), duvida: true },
-    PASSO_NUMERO, PASSO_PERMITIR],
+    { t: "Abra o arquivo corpdesk.exe", x: '<p>Clique em <b>Abrir arquivo</b>, na lista de downloads do Edge, ou abra a pasta <b>Downloads</b>. O Windows pergunta se você permite, com fornecedor desconhecido. Se foi você que pediu ajuda, clique em <b>Sim</b>.</p><p><b>Veio uma tela azul antes?</b> Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>', d: windows, b: segue("O número apareceu"), duvida: '<p><b>O Windows pediu a senha de um administrador, e você não tem?</b> Clique em <b>Não</b>. O Corpdesk diz “Nada foi instalado”, mas o número aparece e funciona assim mesmo. Deixe a janela aberta.</p><p><b>O Windows 11 bloqueou, e não há botão para continuar?</b> Pode ser o Controle Inteligente de Aplicativos. Não desligue nada. Pare e avise quem está ajudando você.</p><p><b>O antivírus disse que é vírus, ou o programa sumiu?</b> Não desligue o antivírus. Pare e avise quem está ajudando você.</p>' },
+    PASSO_NUMERO, { ...PASSO_PERMITIR, b: ACABOU },
+    passoFim("Abra o menu Iniciar, digite <b>Corpdesk</b> e clique nele. Não está lá? Abra de novo o <b>corpdesk.exe</b>, na pasta Downloads.")],
   android: [PASSO_BAIXAR,
     { t: "Abra o arquivo baixado", x: "<p>No app, digite o número da pessoa e toque em <b>Pedir para entrar</b>.</p><p>Na primeira vez, o app pede o <b>convite</b> de quem cuida do Corpdesk.</p>", d: () => celular(true), semNumero: true }],
 };
@@ -553,7 +567,7 @@ function telaPasso(s, n) {
   if (p.esquerda) h += golpeCurto() + `<div class="palco a-cliques">${p.d()}</div>`;
   if (p.b) h += `<div class="leva a-acao">${p.b}</div>`;
   if (p.abre) h += `<details class="a-abre"><summary class="liga">${p.abre[0]}</summary><div class="a-texto texto">${p.abre[1].x}</div><div class="palco a-cliques">${p.abre[1].d()}</div></details>`;
-  if (p.duvida) h += '<p class="a-pare"><b>Na dúvida, pare</b> e ligue para quem vai ajudar.</p>';
+  if (p.duvida) h += `<div class="a-texto texto">${p.duvida}<p><b>Na dúvida, pare</b> e ligue para quem vai ajudar.</p></div>`;
   h += (p.esquerda ? "" : golpeCurto()) + `<div class="a-pe"><button class="liga" type="button" data-volta>Voltar</button><a class="liga" href="${ARQUIVOS[s].arquivo}" download>Baixar de novo</a><button class="liga" type="button" data-inteira aria-expanded="false" aria-controls="resto">Ver a página inteira</button></div>`;
   return [h, p.d && !p.esquerda ? p.d() : ""];
 }
@@ -566,7 +580,7 @@ function listaPassos() {
     : `<p class="a-so-um">Hoje, os passos são os do ${NOMES[naLista]}. No ${naLista === "ubuntu" ? "Windows" : "Ubuntu"}, ainda não dá para baixar.</p>`;
   $("todos").innerHTML = escolha + '<ol class="a-lista-passos">' + PASSOS[naLista].map((p, i) => {
     const q = p.abre ? p.abre[1] : p;
-    return `<li><div><h3 class="t-nome"><span class="num">Passo ${i + 1}.</span> ${q.t}</h3><div class="a-texto texto">${q.x}</div>${q.esquerda ? `<div class="palco a-cliques">${q.d()}</div>` : ""}</div>${q.d && !q.esquerda ? palco(q.d()) : ""}</li>`;
+    return `<li><div><h3 class="t-nome"><span class="num">Passo ${i + 1}.</span> ${q.t}</h3><div class="a-texto texto">${q.x}${q.duvida || ""}</div>${q.esquerda ? `<div class="palco a-cliques">${q.d()}</div>` : ""}</div>${q.d && !q.esquerda ? palco(q.d()) : ""}</li>`;
   }).join("") + "</ol>";
 }
 
